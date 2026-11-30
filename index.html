@@ -86,15 +86,19 @@
       border:1px solid var(--line);
     }
     .brand-name{font-weight:500;font-size:16px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .nav{display:flex;gap:4px;align-items:center;flex:none}
-    .nav button{
+    .nav{display:flex;gap:6px;align-items:center;flex:none}
+    .nav a,.nav button{
       border:1px solid transparent;background:transparent;
-      height:36px;padding:0 16px;border-radius:var(--r-control);
+      height:38px;padding:0 16px;border-radius:var(--r-control);
       color:var(--muted);font-weight:500;font-size:14px;white-space:nowrap;
-      transition:background-color 150ms var(--ease),color 150ms var(--ease);
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      text-decoration:none;
+      transition:background-color 150ms var(--ease),color 150ms var(--ease),border-color 150ms var(--ease);
     }
-    .nav button:hover{background:var(--surface-alt);color:var(--ink)}
-    .nav button.active{background:var(--surface-alt);color:var(--ink);border-color:var(--line)}
+    .nav a:hover,.nav button:hover{background:var(--surface-alt);color:var(--ink)}
+    .nav a.active,.nav button.active{background:var(--surface-alt);color:var(--ink);border-color:var(--line)}
+    .nav a.nav-tab-TN.active{background:#eff6ff;color:#1d4ed8;border-color:rgba(37,99,235,.28)}
+    .nav a.nav-tab-SH.active{background:#eef6f4;color:#0b6e5c;border-color:rgba(11,110,92,.28)}
 
     .demo-banner{
       background:var(--surface-alt);border-bottom:1px solid var(--line);
@@ -196,6 +200,7 @@
     /* Public Schedule List */
     .schedule-board{margin-top:24px;overflow:hidden}
     .schedule-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .schedule-single{display:block}
     .schedule-col{padding:24px}
     .schedule-col+.schedule-col{border-left:1px solid var(--line)}
     .schedule-col-head{
@@ -237,6 +242,7 @@
     .inline-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
     .exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:24px}
+    .exam-single{margin-top:24px}
     .exam-card{display:flex;flex-direction:column}
     .exam-card-head{
       padding:16px 24px;border-bottom:1px solid var(--line);
@@ -251,6 +257,12 @@
       border-color:rgba(37,99,235,.22);
       border-top:3px solid #2563eb;
     }
+    .lookup-card-TN{
+      border-color:rgba(37,99,235,.22);
+      border-top:3px solid #2563eb;
+    }
+    .lookup-card-TN .lookup-submit{background:#2563eb;border-color:#2563eb}
+    .lookup-card-TN .lookup-submit:hover{background:#1d4ed8;border-color:#1d4ed8}
     .exam-card-TN .exam-card-head{
       background:#f0f6ff;
       border-bottom-color:rgba(37,99,235,.12);
@@ -267,6 +279,12 @@
       border-color:rgba(11,110,92,.22);
       border-top:3px solid #0b6e5c;
     }
+    .lookup-card-SH{
+      border-color:rgba(11,110,92,.22);
+      border-top:3px solid #0b6e5c;
+    }
+    .lookup-card-SH .lookup-submit{background:#0b6e5c;border-color:#0b6e5c}
+    .lookup-card-SH .lookup-submit:hover{background:#085749;border-color:#085749}
     .exam-card-SH .exam-card-head{
       background:#f0fdf9;
       border-bottom-color:rgba(11,110,92,.12);
@@ -439,7 +457,7 @@
       .brandmark{width:32px;height:32px}
       .brand-name{font-size:15px;white-space:normal}
       .nav{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
-      .nav button{padding:0 12px;font-size:13px;text-align:center}
+      .nav a,.nav button{height:auto;min-height:38px;padding:6px 10px;font-size:13px;line-height:1.25;text-align:center;white-space:normal}
       .toast{top:auto;bottom:16px;left:50%;right:auto;transform:translateX(-50%)}
       .shell,.staff-shell{padding:20px 16px 36px}
       .card-head{padding:20px 20px 0}
@@ -475,9 +493,9 @@
         </div>
         <div id="brand-name" class="brand-name">Trung tâm Minh Khang</div>
       </div>
-      <nav class="nav" aria-label="Điều hướng chính">
-        <button data-nav="student" class="active">Đăng ký thi</button>
-        <button data-nav="admin">Quản trị</button>
+      <nav class="nav" aria-label="Chọn loại đăng ký thi">
+        <a href="/tot-nghiep" data-nav="TN" class="nav-tab nav-tab-TN active"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5zM7 11v6c3 3 7 3 10 0v-6m4-2v7"/></svg><span>Đăng ký tốt nghiệp</span></a>
+        <a href="/sat-hach" data-nav="SH" class="nav-tab nav-tab-SH"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 2-6h10l2 6M3 11h18v8H3zM6 19v2m12-2v2M6 15h1m10 0h1"/></svg><span>Đăng ký sát hạch</span></a>
       </nav>
     </div>
   </header>
@@ -489,6 +507,7 @@
   <div id="modal-root"></div>
   <div id="toast" class="toast" role="status" hidden></div>
   <template id="boot-data"></template>
+  <template id="boot-route"></template>
 
   <script>window.WEBDANGKY_API_BASE="https://minhkhang-dangky.thi-minhkhang.workers.dev";</script>
   <script>
@@ -522,19 +541,101 @@
   const cleanDash=v=>String(v==null?'':v).replace(/[—–]/g,'-');
 
   const state={
-    page:'student',boot:null,view:null,cccdInput:'',
+    page:'student',examType:'TN',boot:null,view:null,cccdInput:'',
     auth:null,admin:null,tab:'schedules',staffStudent:null,staffMatches:[],
     list:{type:'TN',examId:'',query:'',page:1,result:null},
     listCache:Object.create(null)
   };
   const listCacheKey=(l=state.list)=>[l.type,l.examId,l.query,l.page].join('|');
+  const isAppsScript=Boolean(window.google&&google.script);
+  const isGitHubRoot=Boolean(API_BASE)&&window.WEBDANGKY_BASE_REL!=='..';
+  const BASE_DIR=(()=>{
+    if(window.WEBDANGKY_BASE_REL==='..'){
+      const p=location.pathname.replace(/\/index\.html$/i,'').replace(/\/+$/,'');
+      const parts=p.split('/');
+      parts.pop();
+      return (parts.join('/')||'')+'/';
+    }
+    return '';
+  })();
+  const usePathRouting=!isAppsScript&&!isGitHubRoot&&location.protocol!=='file:';
+  function routeSlug(target){return target==='admin'?'quan-tri':target==='SH'?'sat-hach':'tot-nghiep'}
+  function parseRouteToken(raw){
+    const v=String(raw||'').trim().toLowerCase().replace(/^#?\/+|\/+$/g,'');
+    if(v==='quan-tri')return {page:'admin'};
+    if(v==='sat-hach'||v==='sh')return {page:'student',examType:'SH'};
+    if(v==='tot-nghiep'||v==='tn')return {page:'student',examType:'TN'};
+    return null;
+  }
+  function resolveRoute(initial=false){
+    if(location.hash){
+      const byHash=parseRouteToken(location.hash);
+      if(byHash)return byHash;
+    }
+    const q=new URLSearchParams(location.search);
+    if(q.has('quan-tri')||(q.get('page')||'').trim().toLowerCase()==='quan-tri'||(q.get('tab')||'').trim().toLowerCase()==='quan-tri'){
+      return {page:'admin'};
+    }
+    for(const key of ['tab','loai','type','page']){
+      const hit=parseRouteToken(q.get(key));
+      if(hit)return hit;
+    }
+    if(q.has('sat-hach'))return {page:'student',examType:'SH'};
+    if(q.has('tot-nghiep'))return {page:'student',examType:'TN'};
+    const seg=location.pathname.replace(/\/index\.html$/i,'').replace(/\/+$/,'').split('/').pop();
+    const byPath=parseRouteToken(seg);
+    if(byPath)return byPath;
+    if(initial){
+      const injected=window.WEBDANGKY_ROUTE||($('boot-route')?$('boot-route').textContent:'');
+      const byInjected=parseRouteToken(injected);
+      if(byInjected)return byInjected;
+    }
+    return {page:'student',examType:'TN'};
+  }
+  function routeHref(target){
+    const slug=routeSlug(target);
+    if(isAppsScript)return '#'+slug;
+    if(!usePathRouting){
+      const q=new URLSearchParams(location.search);
+      ['quan-tri','tot-nghiep','sat-hach','page','tab','loai'].forEach(k=>q.delete(k));
+      if(target==='admin')q.set('page','quan-tri');else q.set('tab',slug);
+      const qs=q.toString();
+      return (location.pathname||'./')+(qs?'?'+qs:'');
+    }
+    const base=BASE_DIR||'/';
+    const pathUrl=base+slug+(BASE_DIR?'/':'');
+    return pathUrl+(demo?'?demo=1':'');
+  }
+  function navigateTo(target){
+    invalidateStaffSearch();
+    if(target==='admin'){
+      state.page='admin';state.tab='schedules';
+    }else{
+      state.page='student';state.examType=target==='SH'?'SH':'TN';
+    }
+    const nextUrl=routeHref(target);
+    if(isAppsScript){
+      try{
+        const slug=routeSlug(target);
+        if(location.hash!=='#'+slug)location.hash='#'+slug;
+        if(google.script&&google.script.history&&typeof google.script.history.push==='function'){
+          google.script.history.push({},{},slug);
+        }
+      }catch{}
+    }else{
+      try{
+        const cur=location.pathname+location.search+location.hash;
+        if(cur!==nextUrl)history.pushState(null,'',nextUrl);
+      }catch{}
+    }
+    render();
+  }
   function studentSkeleton(){
     return '<section class="card profile-card section-space skeleton-card" aria-busy="true" aria-label="Đang tải hồ sơ học viên">'
       +'<div class="skeleton-block" style="height:24px;width:40%"></div>'
       +'<div class="details"><div class="skeleton-block" style="height:60px"></div><div class="skeleton-block" style="height:60px"></div><div class="skeleton-block" style="height:60px"></div></div>'
       +'</section>'
-      +'<div class="exam-grid">'
-      +'<section class="card skeleton-card"><div class="skeleton-block" style="height:24px;width:50%"></div><div class="skeleton-block" style="height:44px"></div><div class="skeleton-block" style="height:44px"></div></section>'
+      +'<div class="exam-single">'
       +'<section class="card skeleton-card"><div class="skeleton-block" style="height:24px;width:50%"></div><div class="skeleton-block" style="height:44px"></div><div class="skeleton-block" style="height:44px"></div></section>'
       +'</div>';
   }
@@ -547,7 +648,7 @@
       +'</div>';
   }
   function syncStudentView(){
-    const sr=$('student-result');if(sr)sr.innerHTML=state.view?studentResult(state.view):publicSchedules();
+    const sr=$('student-result');if(sr)sr.innerHTML=state.view?studentResult(state.view):publicSchedules(state.examType);
   }
   const demo=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&new URLSearchParams(location.search).get('demo')==='1';
   let toastTimer;
@@ -630,10 +731,17 @@
   const tokenPayload=more=>Object.assign({token:state.auth&&state.auth.token},more||{});
   function authIs(role){return state.auth&&(state.auth.role==='admin'||state.auth.role===role)}
   function renderNav(){
-    document.querySelectorAll('[data-nav]').forEach(b=>{
-      b.classList.toggle('active',b.dataset.nav===state.page);
-      b.setAttribute('aria-current',b.dataset.nav===state.page?'page':'false');
+    document.querySelectorAll('[data-nav]').forEach(el=>{
+      const t=el.dataset.nav;
+      const active=state.page==='student'&&state.examType===t;
+      el.classList.toggle('active',active);
+      el.setAttribute('aria-current',active?'page':'false');
+      if(el.tagName==='A')el.setAttribute('href',routeHref(t));
     });
+  }
+  function updateTitle(){
+    const name=cleanDash(state.boot&&state.boot.centerName||'Trung tâm Minh Khang');
+    document.title=state.page==='admin'?'Quản trị - '+name:(state.examType==='SH'?'Đăng ký thi sát hạch - ':'Đăng ký thi tốt nghiệp - ')+name;
   }
   const defaultBrand=document.querySelector('.brandmark').innerHTML;
   function applyBrand(){
@@ -642,27 +750,31 @@
     $('footer-name').textContent=cleanDash(name);
     const logo=state.boot&&state.boot.logoUrl;
     document.querySelector('.brandmark').innerHTML=logo?'<img src="'+esc(logo)+'" alt="" style="width:100%;height:100%;object-fit:contain;background:#fff;border-radius:inherit">':defaultBrand;
+    updateTitle();
   }
-  function render(){renderNav();if(state.page==='student')renderStudent();else renderStaff()}
+  function render(){renderNav();updateTitle();if(state.page==='student')renderStudent();else renderStaff()}
   function examChoice(e){return fmtDate(e.date)+' - '+cleanDash(e.label||typeName(e.type))+(e.location?' ('+cleanDash(e.location)+')':'')}
 
-  function publicSchedules(){
-    const cols=['TN','SH'].map(type=>{
-      const exams=(state.boot.exams||[]).filter(e=>e.type===type&&e.available);
-      return '<div class="schedule-col schedule-col-'+type+'">'
-        +'<div class="schedule-col-head"><h3>'+typeName(type)+'</h3><span class="small subtle num">'+(exams.length?exams.length+' đợt mở':'Chưa mở')+'</span></div>'
-        +(exams.length?exams.map(e=>'<div class="schedule-row"><div><div class="schedule-date mono">'+esc(fmtDate(e.date))+'</div><div class="schedule-label">'+esc(cleanDash(e.label))+'</div>'+(e.location?'<div class="schedule-loc">'+esc(cleanDash(e.location))+'</div>':'')+'</div><span class="schedule-cutoff mono">'+(e.cutoff?'Hạn '+esc(fmtTime(e.cutoff)):'Mở')+'</span></div>').join(''):'<p class="small subtle" style="padding:16px 0">Chưa có lịch mở</p>')
-        +'</div>';
-    }).join('');
-    return '<section class="card schedule-board"><div class="schedule-cols">'+cols+'</div></section>';
+  function publicSchedules(type=state.examType){
+    const exams=(state.boot.exams||[]).filter(e=>e.type===type&&e.available);
+    const col='<div class="schedule-col schedule-col-'+type+'">'
+      +'<div class="schedule-col-head"><h3>Lịch '+typeName(type).toLowerCase()+' đang mở</h3><span class="small subtle num">'+(exams.length?exams.length+' đợt mở':'Chưa mở')+'</span></div>'
+      +(exams.length?exams.map(e=>'<div class="schedule-row"><div><div class="schedule-date mono">'+esc(fmtDate(e.date))+'</div><div class="schedule-label">'+esc(cleanDash(e.label))+'</div>'+(e.location?'<div class="schedule-loc">'+esc(cleanDash(e.location))+'</div>':'')+'</div><span class="schedule-cutoff mono">'+(e.cutoff?'Hạn '+esc(fmtTime(e.cutoff)):'Mở')+'</span></div>').join(''):'<p class="small subtle" style="padding:16px 0">Chưa có lịch '+typeName(type).toLowerCase()+' đang mở</p>')
+      +'</div>';
+    return '<section class="card schedule-board"><div class="schedule-single">'+col+'</div></section>';
   }
 
   function renderStudent(){
+    const t=state.examType,isTN=t==='TN';
+    const title=isTN?'Đăng ký thi tốt nghiệp':'Đăng ký thi sát hạch';
+    const subtitle=isTN
+      ?'Tra cứu hồ sơ theo CCCD để xem lịch và đăng ký thi tốt nghiệp.'
+      :'Tra cứu hồ sơ theo CCCD để xem lịch và đăng ký thi sát hạch.';
     const noticeText=cleanDash((state.boot.notice||'').trim());
     const showNotice=noticeText&&noticeText!=='Vui lòng kiểm tra thông tin trước khi đăng ký. Không hỗ trợ tự đổi ngày thi sau khi đăng ký.';
     $('app').innerHTML='<div class="shell">'
-      +'<section id="lookup-card" class="card lookup-card">'
-      +'<div class="card-head"><h1>Tra cứu lịch thi</h1></div>'
+      +'<section id="lookup-card" class="card lookup-card lookup-card-'+t+'">'
+      +'<div class="card-head"><h1>'+title+'</h1><p class="small muted" style="margin-top:6px">'+subtitle+'</p></div>'
       +'<form id="lookup-form" class="card-body" style="padding-top:0">'
       +'<div class="lookup-form">'
       +'<div class="field"><label for="cccd">Số CCCD / CMND</label>'
@@ -674,7 +786,7 @@
       +'<div id="lookup-message" class="notice" role="alert"></div>'
       +(showNotice?'<div class="notice warning">'+esc(noticeText)+'</div>':'')
       +'</form></section>'
-      +'<div id="student-result">'+(state.view?studentResult(state.view):publicSchedules())+'</div>'
+      +'<div id="student-result">'+(state.view?studentResult(state.view):publicSchedules(t))+'</div>'
       +'</div>';
   }
 
@@ -694,7 +806,7 @@
       +'<div class="status-item status-item-SH"><span class="label">Sát hạch:</span><span class="val '+(s.passed?'ok':'')+'"><span class="dot"></span>'+esc(shText)+'</span></div>'
       +'</div>'
       +'</div></section>'
-      +'<div class="exam-grid">'+examCard('TN',v)+examCard('SH',v)+'</div>'
+      +'<div class="exam-single">'+examCard(state.examType,v)+'</div>'
       +'<div class="print-only small">Ngày in: '+esc(new Date().toLocaleDateString('vi-VN'))+'</div>';
   }
 
@@ -729,7 +841,8 @@
       const reason=type==='TN'
         ?'Học viên đã đăng ký thi sát hạch nên không thể đăng ký thi tốt nghiệp.'
         :'Học viên đã đăng ký thi tốt nghiệp nên không thể đăng ký thi sát hạch.';
-      formBlock='<div class="notice warning" style="margin-top:12px">'+esc(reason)+'</div>';
+      formBlock='<div class="notice warning" style="margin-top:12px">'+esc(reason)+'</div>'
+        +'<div class="no-print" style="margin-top:12px"><a class="btn btn-sm" href="'+esc(routeHref(otherType))+'" data-nav="'+otherType+'">Xem đăng ký '+typeName(otherType).toLowerCase()+'</a></div>';
     }else if(!blocked&&(!reg||waiting)){
       const canShowForm=choices.length>0||type==='TN';
       if(!canShowForm){
@@ -768,7 +881,7 @@
     return '<section class="card exam-card exam-card-'+type+'">'
       +'<div class="exam-card-head"><h3>'+typeName(type)+'</h3>'+statusTag+'</div>'
       +'<div class="exam-card-body">'
-      +(blocked?'<p class="small muted">Đã hoàn thành, không cần đăng ký thêm</p>':'')
+      +(blocked?'<p class="small muted">Đã hoàn thành, không cần đăng ký thêm</p>'+(type==='TN'&&!v.student.passed?'<div class="no-print" style="margin-top:12px"><a class="btn btn-sm" href="'+esc(routeHref('SH'))+'" data-nav="SH">Chuyển sang đăng ký thi sát hạch</a></div>':''):'')
       +receiptBlock
       +formBlock
       +'</div></section>';
@@ -786,6 +899,7 @@
         +'<div id="login-message" class="notice" role="alert"></div>'
         +'</form>'
         +(demo?'<p class="demo-hint mono">Tài khoản thử: admin / demo-admin · giaovien / demo-teacher</p>':'')
+        +'<div style="margin-top:16px;text-align:center"><a class="small muted" href="'+esc(routeHref('TN'))+'" data-nav="TN">Quay lại cổng đăng ký thi</a></div>'
         +'</div></section></div>';
       return;
     }
@@ -1082,7 +1196,12 @@
 
   document.addEventListener('click',async event=>{
     const nav=event.target.closest('[data-nav]');
-    if(nav){invalidateStaffSearch();state.page=nav.dataset.nav;state.tab='schedules';render();return}
+    if(nav){
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+      event.preventDefault();
+      navigateTo(nav.dataset.nav);
+      return;
+    }
     const tab=event.target.closest('[data-admin-tab]');
     if(tab){invalidateStaffSearch();state.tab=tab.dataset.adminTab;renderAdmin();return}
     const button=event.target.closest('[data-action]');
@@ -1251,7 +1370,23 @@
     throw new Error('Chức năng chưa có trong dữ liệu minh họa.');
   }
 
+  function syncRouteFromLocation(){
+    const next=resolveRoute(false);
+    const changed=next.page!==state.page||(next.examType&&next.examType!==state.examType);
+    if(!changed)return;
+    invalidateStaffSearch();
+    state.page=next.page;
+    if(next.examType)state.examType=next.examType;
+    state.tab='schedules';
+    render();
+  }
+  window.addEventListener('popstate',syncRouteFromLocation);
+  window.addEventListener('hashchange',syncRouteFromLocation);
+
   async function boot(){
+    const initial=resolveRoute(true);
+    state.page=initial.page;
+    if(initial.examType)state.examType=initial.examType;
     if(demo)$('demo-banner').hidden=false;
     const bootEl=$('boot-data');
     if(!demo&&bootEl){
