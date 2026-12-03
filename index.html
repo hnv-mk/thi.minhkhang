@@ -123,14 +123,15 @@
     /* Lookup */
     .lookup-form{
       display:grid;grid-template-columns:minmax(0,1fr) auto;
-      gap:12px;align-items:end;margin-top:20px;
+      gap:12px;align-items:end;margin-top:16px;
     }
     .input-wrap{position:relative;display:flex;align-items:center}
-    .input-wrap input{padding-right:64px;font-size:16px;font-weight:500;letter-spacing:.02em;min-height:48px}
+    .input-wrap input{padding-right:42px;font-size:16px;font-weight:500;letter-spacing:.02em;min-height:48px}
     .clear-input{
-      position:absolute;right:8px;
+      position:absolute;right:8px;width:28px;height:28px;padding:0;
+      display:grid;place-items:center;
       border:0;background:var(--surface-alt);color:var(--muted);
-      border-radius:var(--r-tag);padding:4px 10px;font-size:13px;font-weight:500;
+      border-radius:999px;font-size:16px;line-height:1;font-weight:500;
       transition:color 150ms var(--ease),background-color 150ms var(--ease);
     }
     .clear-input:hover{color:var(--ink)}
@@ -219,19 +220,20 @@
 
     /* Student Profile & Exam Cards */
     .profile-card{scroll-margin-top:84px}
+    .profile-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
     .details{
       display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:12px;margin-top:20px;
+      gap:10px;margin-top:14px;
     }
     .detail{
       background:var(--surface-alt);border:1px solid var(--line);
-      border-radius:var(--r-control);padding:12px 16px;
+      border-radius:var(--r-control);padding:10px 14px;
     }
     .detail dt{font-size:12px;color:var(--subtle);margin-bottom:4px}
     .detail dd{margin:0;font-weight:500;font-size:15px;word-break:break-word}
     .status-strip{
-      display:flex;gap:24px;flex-wrap:wrap;
-      margin-top:16px;padding-top:16px;border-top:1px solid var(--line);
+      display:flex;gap:10px 24px;flex-wrap:wrap;
+      margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
       font-size:14px;
     }
     .status-item{display:inline-flex;align-items:center;gap:8px}
@@ -440,7 +442,6 @@
       border-top:1px solid var(--line);display:flex;justify-content:space-between;
       gap:12px;font-size:13px;color:var(--subtle);flex-wrap:wrap;
     }
-    .print-only{display:none}
 
     @media(prefers-reduced-motion:reduce){
       *{transition:none!important;animation:none!important}
@@ -453,24 +454,48 @@
       .table-actions{flex-wrap:wrap}
     }
     @media(max-width:680px){
-      .top-inner{padding:12px 16px;min-height:60px;flex-wrap:wrap;gap:8px}
-      .brandmark{width:32px;height:32px}
-      .brand-name{font-size:15px;white-space:normal}
-      .nav{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
-      .nav a,.nav button{height:auto;min-height:38px;padding:6px 10px;font-size:13px;line-height:1.25;text-align:center;white-space:normal}
+      h1{font-size:20px}
+      h2{font-size:16px;font-weight:600}
+      input,select,textarea{font-size:16px}
+      .top-inner{padding:8px 12px;min-height:0;flex-wrap:wrap;gap:6px}
+      .brand{gap:8px}
+      .brandmark{width:28px;height:28px}
+      .brand-name{font-size:14px;white-space:normal}
+      .nav{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:6px;border-top:1px solid var(--line)}
+      .nav a,.nav button{height:auto;min-height:36px;padding:5px 6px;gap:5px;font-size:12.5px;line-height:1.2;text-align:center;white-space:nowrap}
       .toast{top:auto;bottom:16px;left:50%;right:auto;transform:translateX(-50%)}
-      .shell,.staff-shell{padding:20px 16px 36px}
-      .card-head{padding:20px 20px 0}
-      .card-body,.schedule-col,.exam-card-body{padding:20px}
-      .exam-card-head{padding:16px 20px}
-      .lookup-form{grid-template-columns:1fr}
-      .lookup-submit{width:100%}
-      .details,.inline-fields,.form-grid,.config-map,.stat-grid{grid-template-columns:1fr}
+      .shell,.staff-shell{padding:12px 12px 24px}
+      .card-head{padding:12px 14px 0}
+      .card-body,.schedule-col,.exam-card-body,.skeleton-card{padding:12px 14px}
+      .exam-card-head{padding:10px 14px}
+      .exam-card-head h3{font-size:15px}
+      .section-space,.exam-single,.schedule-board{margin-top:12px}
+      .lookup-form{grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:6px}
+      .field{gap:4px}
+      label,.field-label{font-size:13px}
+      .input-wrap input{min-height:44px;padding:8px 36px 8px 9px;font-size:16px;letter-spacing:0}
+      .clear-input{right:6px;width:26px;height:26px;font-size:15px}
+      .lookup-submit{min-height:44px;padding:0 10px;gap:5px;font-size:14px}
+      .notice{margin-top:10px;padding:10px 12px;font-size:13px}
+      .profile-card{scroll-margin-top:100px}
+      .details{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.65fr);gap:6px;margin-top:8px}
+      .detail{padding:7px 9px}
+      .detail dt{font-size:11px;margin-bottom:2px;line-height:1.2}
+      .detail dd{font-size:13px;font-weight:600;line-height:1.25}
+      .status-strip{margin-top:8px;padding-top:8px;gap:6px 14px;font-size:13px}
+      .registration-form{gap:10px}
+      .wait-box{padding:10px 12px;font-size:13px}
+      .receipt{padding:12px}
+      .exam-date{font-size:16px;margin-top:6px}
+      .receipt-meta{margin-top:8px;gap:2px;font-size:13px}
+      .schedule-col-head{padding-bottom:8px}
+      .schedule-row{padding:8px 0;gap:10px}
+      .inline-fields,.form-grid,.config-map,.stat-grid{grid-template-columns:1fr}
       .toolbar .field{min-width:100%}
       .toolbar .btn{width:100%}
       .modal-backdrop{padding:12px}
-      .modal-head,.modal-body,.modal-footer{padding:16px 20px}
-      .footer{padding:16px 16px 24px}
+      .modal-head,.modal-body,.modal-footer{padding:14px}
+      .footer{padding:12px 12px 20px;font-size:12px}
     }
     @media print{
       body{background:#fff;color:#000}
@@ -479,7 +504,6 @@
       .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
       .exam-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
       .details{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .print-only{display:block;margin-top:16px}
     }
   </style>
 </head>
@@ -522,8 +546,6 @@
     cap:'<path d="m3 9 9-5 9 5-9 5zM7 11v6c3 3 7 3 10 0v-6m4-2v7"/>',
     car:'<path d="m5 11 2-6h10l2 6M3 11h18v8H3zM6 19v2m12-2v2M6 15h1m10 0h1"/>',
     check:'<path d="m5 12 4 4L19 6"/>',
-    refresh:'<path d="M20 8V3l-3 3a8 8 0 1 0 2 10M20 3h-5"/>',
-    print:'<path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/>',
     close:'<path d="m6 6 12 12M18 6 6 18"/>',
     logout:'<path d="M10 4H4v16h6m4-12 4 4-4 4m-6-4h10"/>',
     plus:'<path d="M12 5v14M5 12h14"/>',
@@ -632,11 +654,11 @@
   }
   function studentSkeleton(){
     return '<section class="card profile-card section-space skeleton-card" aria-busy="true" aria-label="Đang tải hồ sơ học viên">'
-      +'<div class="skeleton-block" style="height:24px;width:40%"></div>'
-      +'<div class="details"><div class="skeleton-block" style="height:60px"></div><div class="skeleton-block" style="height:60px"></div><div class="skeleton-block" style="height:60px"></div></div>'
+      +'<div class="skeleton-block" style="height:22px;width:45%"></div>'
+      +'<div class="details"><div class="skeleton-block" style="height:46px"></div><div class="skeleton-block" style="height:46px"></div><div class="skeleton-block" style="height:46px"></div></div>'
       +'</section>'
       +'<div class="exam-single">'
-      +'<section class="card skeleton-card"><div class="skeleton-block" style="height:24px;width:50%"></div><div class="skeleton-block" style="height:44px"></div><div class="skeleton-block" style="height:44px"></div></section>'
+      +'<section class="card skeleton-card"><div class="skeleton-block" style="height:22px;width:50%"></div><div class="skeleton-block" style="height:42px"></div><div class="skeleton-block" style="height:42px"></div></section>'
       +'</div>';
   }
   function tableSkeleton(){
@@ -767,19 +789,16 @@
   function renderStudent(){
     const t=state.examType,isTN=t==='TN';
     const title=isTN?'Đăng ký thi tốt nghiệp':'Đăng ký thi sát hạch';
-    const subtitle=isTN
-      ?'Tra cứu hồ sơ theo CCCD để xem lịch và đăng ký thi tốt nghiệp.'
-      :'Tra cứu hồ sơ theo CCCD để xem lịch và đăng ký thi sát hạch.';
     const noticeText=cleanDash((state.boot.notice||'').trim());
     const showNotice=noticeText&&noticeText!=='Vui lòng kiểm tra thông tin trước khi đăng ký. Không hỗ trợ tự đổi ngày thi sau khi đăng ký.';
     $('app').innerHTML='<div class="shell">'
       +'<section id="lookup-card" class="card lookup-card lookup-card-'+t+'">'
-      +'<div class="card-head"><h1>'+title+'</h1><p class="small muted" style="margin-top:6px">'+subtitle+'</p></div>'
+      +'<div class="card-head"><h1>'+title+'</h1></div>'
       +'<form id="lookup-form" class="card-body" style="padding-top:0">'
       +'<div class="lookup-form">'
       +'<div class="field"><label for="cccd">Số CCCD / CMND</label>'
       +'<div class="input-wrap"><input id="cccd" name="cccd" autocomplete="off" inputmode="text" maxlength="30" value="'+esc(state.cccdInput)+'" placeholder="Nhập 12 số CCCD" required>'
-      +'<button type="button" class="clear-input" data-action="clear-cccd" '+(state.cccdInput?'':'hidden')+'>Xóa</button></div></div>'
+      +'<button type="button" class="clear-input" data-action="clear-cccd" aria-label="Xóa" title="Xóa" '+(state.cccdInput?'':'hidden')+'>&times;</button></div></div>'
       +'<button class="btn btn-primary lookup-submit" type="submit">'+icon('search',16)+'Tra cứu</button>'
       +'</div>'
       +(demo?'<p class="demo-hint mono">CCCD mẫu: 000000000001, 000000000002, 000000000003</p>':'')
@@ -794,8 +813,7 @@
     const s=v.student;
     const shText=s.passed?'Đã đạt':cleanDash((s.statuses&&s.statuses[1]&&s.statuses[1].value)||'Chưa đạt');
     return '<section class="card profile-card section-space" id="student-profile"><div class="card-body">'
-      +'<div class="head-line"><div><h2>'+esc(s.name)+'</h2><div class="small subtle mono" style="margin-top:4px">CCCD '+esc(s.maskedCccd)+'</div></div>'
-      +'<div class="inline-actions no-print"><button class="btn btn-sm" type="button" data-action="reset-lookup">Tra cứu khác</button><button class="btn btn-sm" type="button" data-action="refresh-student">'+icon('refresh',16)+'Làm mới</button><button class="btn btn-sm" type="button" data-action="print">'+icon('print',16)+'In phiếu</button></div></div>'
+      +'<div class="profile-head"><h2>'+esc(s.name)+'</h2><span class="small subtle mono">CCCD '+esc(s.maskedCccd)+'</span></div>'
       +'<dl class="details">'
       +'<div class="detail"><dt>Ngày sinh</dt><dd class="mono">'+esc(fmtDate(s.dob))+'</dd></div>'
       +'<div class="detail"><dt>Khóa học</dt><dd>'+esc(s.className||'Chưa cập nhật')+'</dd></div>'
@@ -806,8 +824,7 @@
       +'<div class="status-item status-item-SH"><span class="label">Sát hạch:</span><span class="val '+(s.passed?'ok':'')+'"><span class="dot"></span>'+esc(shText)+'</span></div>'
       +'</div>'
       +'</div></section>'
-      +'<div class="exam-single">'+examCard(state.examType,v)+'</div>'
-      +'<div class="print-only small">Ngày in: '+esc(new Date().toLocaleDateString('vi-VN'))+'</div>';
+      +'<div class="exam-single">'+examCard(state.examType,v)+'</div>';
   }
 
   function isWaitingReg(r){return Boolean(r&&(r.waiting||r.status==='CHỜ THI TỐT NGHIỆP'))}
@@ -1182,7 +1199,7 @@
         $('student-result').innerHTML=studentSkeleton();
         state.view=await api('lookup',{cccd:cleaned});
         syncStudentView();
-        $('student-profile').scrollIntoView({behavior:'smooth',block:'start'});
+        $('student-profile').scrollIntoView({behavior:'smooth',block:'nearest'});
       }else if(form.id==='login-form'){
         notice('login-message','');
         const res=await api('login',{username:$('username').value.trim(),password:$('password').value});
@@ -1238,10 +1255,8 @@
     const action=button.dataset.action;
     if(action==='close-modal'){closeModal();return}
     if(action==='clear-cccd'){state.cccdInput='';if($('cccd')){$('cccd').value='';$('cccd').focus()}button.hidden=true;notice('lookup-message','');return}
-    if(action==='reset-lookup'){state.view=null;state.cccdInput='';if($('cccd'))$('cccd').value='';const cb=document.querySelector('[data-action="clear-cccd"]');if(cb)cb.hidden=true;notice('lookup-message','');syncStudentView();if($('cccd'))$('cccd').focus();return}
     if(action==='clear-inline'){state.staffStudent=null;state.staffCccd=null;if($('staff-result'))$('staff-result').innerHTML='';notice('staff-message','');return}
     if(action==='clear-matches'){state.staffMatches=[];if($('staff-matches'))$('staff-matches').innerHTML='';return}
-    if(action==='print'){window.print();return}
     if(action==='new-exam'){examModal();return}
     if(action==='edit-exam'){examModal(state.admin.exams.find(e=>e.id===button.dataset.id));return}
     if(action==='new-account'){accountModal();return}
@@ -1265,7 +1280,6 @@
     try{
       if(action==='logout'){invalidateStaffSearch();await api('logout',tokenPayload());state.auth=null;state.admin=null;state.staffStudent=null;state.listCache=Object.create(null);render();}
       else if(action==='retry-admin'){await loadAdmin();}
-      else if(action==='refresh-student'){const s=state.view;if(!s)return;state.view=await api('lookup',{token:s.token});syncStudentView();toast('Đã cập nhật.');}
       else if(action==='commit-registration'){state.view=await api('register',Object.assign({token:state.view.token},state.pendingRegistration));state.pendingRegistration=null;state.listCache=Object.create(null);if(state.boot&&state.view.exams)state.boot.exams=state.view.exams;closeModal();syncStudentView();toast('Đăng ký thành công.');}
       else if(action==='pick-student'){
         const ref=button.dataset.ref,rawCccd=button.dataset.cccd,token=state.auth&&state.auth.token;
