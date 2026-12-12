@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head>
+  <meta name="robots" content="noindex,nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đăng ký thi - Trung tâm Minh Khang</title>
@@ -98,7 +99,6 @@
     .nav a:hover,.nav button:hover{background:var(--surface-alt);color:var(--ink)}
     .nav a.active,.nav button.active{background:var(--surface-alt);color:var(--ink);border-color:var(--line)}
     .nav a.nav-tab-TN.active{background:#eff6ff;color:#1d4ed8;border-color:rgba(37,99,235,.28)}
-    .nav a.nav-tab-SH.active{background:#eef6f4;color:#0b6e5c;border-color:rgba(11,110,92,.28)}
 
     .demo-banner{
       background:var(--surface-alt);border-bottom:1px solid var(--line);
@@ -216,7 +216,6 @@
     .schedule-date{font-size:15px;font-weight:500;color:var(--ink)}
     .schedule-label{font-size:14px;color:var(--ink);margin-top:2px}
     .schedule-loc{font-size:13px;color:var(--subtle);margin-top:2px}
-    .schedule-cutoff{font-size:12px;color:var(--subtle);white-space:nowrap;flex:none}
 
     /* Student Profile & Exam Cards */
     .profile-card{scroll-margin-top:84px}
@@ -277,30 +276,19 @@
     .schedule-col-TN .schedule-col-head h3{color:#1d4ed8;font-weight:600}
     .schedule-col-TN .schedule-date{color:#1e40af}
 
-    .exam-card-SH{
-      border-color:rgba(11,110,92,.22);
-      border-top:3px solid #0b6e5c;
-    }
-    .lookup-card-SH{
-      border-color:rgba(11,110,92,.22);
-      border-top:3px solid #0b6e5c;
-    }
-    .lookup-card-SH .lookup-submit{background:#0b6e5c;border-color:#0b6e5c}
-    .lookup-card-SH .lookup-submit:hover{background:#085749;border-color:#085749}
-    .exam-card-SH .exam-card-head{
-      background:#f0fdf9;
-      border-bottom-color:rgba(11,110,92,.12);
-    }
-    .exam-card-SH .exam-card-head h3{color:#0b6e5c;font-weight:600}
-    .exam-card-SH .btn-primary{background:#0b6e5c;border-color:#0b6e5c}
-    .exam-card-SH .btn-primary:hover{background:#085749;border-color:#085749}
-    .schedule-col-SH{background:#fbfdfc}
-    .schedule-col-SH .schedule-col-head{border-bottom-color:#ccfbf1}
-    .schedule-col-SH .schedule-col-head h3{color:#0b6e5c;font-weight:600}
-    .schedule-col-SH .schedule-date{color:#047857}
-
     .status-item-TN .label{color:#1d4ed8;font-weight:500}
-    .status-item-SH .label{color:#0b6e5c;font-weight:500}
+
+    .course-rules-box{
+      grid-column:1/-1;padding:12px;border-radius:var(--r-control);
+      background:var(--surface-alt);border:1px solid var(--line);display:grid;gap:10px;
+    }
+    .course-rules-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .rule-grid-head,.rule-row{
+      display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) auto;
+      gap:8px;align-items:center;
+    }
+    .rule-grid-head{font-size:12px;color:var(--subtle);font-weight:500}
+    .rule-row input{min-height:38px;padding:6px 10px;font-size:14px}
 
     .wait-box{
       display:flex;gap:12px;align-items:center;
@@ -461,8 +449,8 @@
       .brand{gap:8px}
       .brandmark{width:28px;height:28px}
       .brand-name{font-size:14px;white-space:normal}
-      .nav{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:6px;border-top:1px solid var(--line)}
-      .nav a,.nav button{height:auto;min-height:36px;padding:5px 6px;gap:5px;font-size:12.5px;line-height:1.2;text-align:center;white-space:nowrap}
+      .nav{width:100%;display:grid;grid-template-columns:1fr;gap:6px;padding-top:6px;border-top:1px solid var(--line)}
+      .nav a,.nav button{height:auto;min-height:36px;padding:5px 8px;gap:5px;font-size:13px;line-height:1.2;text-align:center;white-space:nowrap}
       .toast{top:auto;bottom:16px;left:50%;right:auto;transform:translateX(-50%)}
       .shell,.staff-shell{padding:12px 12px 24px}
       .card-head{padding:12px 14px 0}
@@ -517,9 +505,8 @@
         </div>
         <div id="brand-name" class="brand-name">Trung tâm Minh Khang</div>
       </div>
-      <nav class="nav" aria-label="Chọn loại đăng ký thi">
+      <nav class="nav" aria-label="Điều hướng">
         <a href="/tot-nghiep" data-nav="TN" class="nav-tab nav-tab-TN active"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5zM7 11v6c3 3 7 3 10 0v-6m4-2v7"/></svg><span>Đăng ký tốt nghiệp</span></a>
-        <a href="/sat-hach" data-nav="SH" class="nav-tab nav-tab-SH"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 2-6h10l2 6M3 11h18v8H3zM6 19v2m12-2v2M6 15h1m10 0h1"/></svg><span>Đăng ký sát hạch</span></a>
       </nav>
     </div>
   </header>
@@ -533,7 +520,7 @@
   <template id="boot-data"></template>
   <template id="boot-route"></template>
 
-  <script>window.WEBDANGKY_API_BASE="https://minhkhang-dangky.thi-minhkhang.workers.dev";window.WEBDANGKY_ROUTE="sat-hach";window.WEBDANGKY_BASE_REL="..";</script>
+  <script>window.WEBDANGKY_API_BASE="https://minhkhang-dangky.thi-minhkhang.workers.dev";window.WEBDANGKY_ROUTE="tot-nghiep";window.WEBDANGKY_BASE_REL="..";</script>
   <script>
   'use strict';
   const API_BASE=(window.WEBDANGKY_API_BASE||'').replace(/\/$/,'');
@@ -544,7 +531,6 @@
     shield:'<path d="m12 3 8 3v6c0 4-5 7-8 9-3-2-8-5-8-9V6z"/><path d="m8 12 3 3 5-6"/>',
     calendar:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4h2m3 0h1m-6 3h2"/>',
     cap:'<path d="m3 9 9-5 9 5-9 5zM7 11v6c3 3 7 3 10 0v-6m4-2v7"/>',
-    car:'<path d="m5 11 2-6h10l2 6M3 11h18v8H3zM6 19v2m12-2v2M6 15h1m10 0h1"/>',
     check:'<path d="m5 12 4 4L19 6"/>',
     close:'<path d="m6 6 12 12M18 6 6 18"/>',
     logout:'<path d="M10 4H4v16h6m4-12 4 4-4 4m-6-4h10"/>',
@@ -555,7 +541,7 @@
     user:'<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>'
   };
   const icon=(name,size=16)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||icons.info)+'</svg>';
-  const typeName=t=>t==='TN'?'Thi tốt nghiệp':'Thi sát hạch';
+  const typeName=()=>'Thi tốt nghiệp';
   const fmtDate=v=>{if(!v)return 'Chưa chọn';const s=String(v).slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s.split('-').reverse().join('/');return s};
   function inputDate(value){const s=String(value||'').trim();if(!s)return '';let iso='';if(/^\d{4}-\d{2}-\d{2}$/.test(s))iso=s;else{const m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(!m)throw new Error('Nhập ngày theo định dạng dd/mm/yyyy.');iso=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}const d=new Date(iso+'T12:00:00Z');if(isNaN(d)||d.toISOString().slice(0,10)!==iso)throw new Error('Ngày không hợp lệ.');return iso}
   function inputTime(value){const s=String(value||'').trim();if(!s)return '';const isoMatch=s.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})(?::\d{2})?$/);if(isoMatch){if(Number(isoMatch[2])>23||Number(isoMatch[3])>59)throw new Error('Giờ đóng đăng ký không hợp lệ.');return inputDate(isoMatch[1])+'T'+isoMatch[2]+':'+isoMatch[3]}const m=s.match(/^(\d{1,2}\/\d{1,2}\/\d{4}) (\d{2}):(\d{2})$/);if(!m||Number(m[2])>23||Number(m[3])>59)throw new Error('Nhập hạn đăng ký theo dd/mm/yyyy HH:mm.');return inputDate(m[1])+'T'+m[2]+':'+m[3]}
@@ -581,12 +567,11 @@
     return '';
   })();
   const usePathRouting=!isAppsScript&&!isGitHubRoot&&location.protocol!=='file:';
-  function routeSlug(target){return target==='admin'?'quan-tri':target==='SH'?'sat-hach':'tot-nghiep'}
+  function routeSlug(target){return target==='admin'?'quan-tri':'tot-nghiep'}
   function parseRouteToken(raw){
     const v=String(raw||'').trim().toLowerCase().replace(/^#?\/+|\/+$/g,'');
     if(v==='quan-tri')return {page:'admin'};
-    if(v==='sat-hach'||v==='sh')return {page:'student',examType:'SH'};
-    if(v==='tot-nghiep'||v==='tn')return {page:'student',examType:'TN'};
+    if(v==='tot-nghiep'||v==='tn'||v==='sat-hach'||v==='sh')return {page:'student',examType:'TN'};
     return null;
   }
   function resolveRoute(initial=false){
@@ -602,8 +587,7 @@
       const hit=parseRouteToken(q.get(key));
       if(hit)return hit;
     }
-    if(q.has('sat-hach'))return {page:'student',examType:'SH'};
-    if(q.has('tot-nghiep'))return {page:'student',examType:'TN'};
+    if(q.has('tot-nghiep')||q.has('sat-hach'))return {page:'student',examType:'TN'};
     const seg=location.pathname.replace(/\/index\.html$/i,'').replace(/\/+$/,'').split('/').pop();
     const byPath=parseRouteToken(seg);
     if(byPath)return byPath;
@@ -633,7 +617,7 @@
     if(target==='admin'){
       state.page='admin';state.tab='schedules';
     }else{
-      state.page='student';state.examType=target==='SH'?'SH':'TN';
+      state.page='student';state.examType='TN';
     }
     const nextUrl=routeHref(target);
     if(isAppsScript){
@@ -763,7 +747,7 @@
   }
   function updateTitle(){
     const name=cleanDash(state.boot&&state.boot.centerName||'Trung tâm Minh Khang');
-    document.title=state.page==='admin'?'Quản trị - '+name:(state.examType==='SH'?'Đăng ký thi sát hạch - ':'Đăng ký thi tốt nghiệp - ')+name;
+    document.title=(state.page==='admin'?'Quản trị - ':'Đăng ký thi tốt nghiệp - ')+name;
   }
   const defaultBrand=document.querySelector('.brandmark').innerHTML;
   function applyBrand(){
@@ -777,23 +761,21 @@
   function render(){renderNav();updateTitle();if(state.page==='student')renderStudent();else renderStaff()}
   function examChoice(e){return fmtDate(e.date)+' - '+cleanDash(e.label||typeName(e.type))+(e.location?' ('+cleanDash(e.location)+')':'')}
 
-  function publicSchedules(type=state.examType){
-    const exams=(state.boot.exams||[]).filter(e=>e.type===type&&e.available);
-    const col='<div class="schedule-col schedule-col-'+type+'">'
-      +'<div class="schedule-col-head"><h3>Lịch '+typeName(type).toLowerCase()+' đang mở</h3><span class="small subtle num">'+(exams.length?exams.length+' đợt mở':'Chưa mở')+'</span></div>'
-      +(exams.length?exams.map(e=>'<div class="schedule-row"><div><div class="schedule-date mono">'+esc(fmtDate(e.date))+'</div><div class="schedule-label">'+esc(cleanDash(e.label))+'</div>'+(e.location?'<div class="schedule-loc">'+esc(cleanDash(e.location))+'</div>':'')+'</div><span class="schedule-cutoff mono">'+(e.cutoff?'Hạn '+esc(fmtTime(e.cutoff)):'Mở')+'</span></div>').join(''):'<p class="small subtle" style="padding:16px 0">Chưa có lịch '+typeName(type).toLowerCase()+' đang mở</p>')
+  function publicSchedules(){
+    const exams=(state.boot.exams||[]).filter(e=>e.type==='TN'&&e.available);
+    const col='<div class="schedule-col schedule-col-TN">'
+      +'<div class="schedule-col-head"><h3>Lịch thi tốt nghiệp đang mở</h3><span class="small subtle num">'+(exams.length?exams.length+' đợt mở':'Chưa mở')+'</span></div>'
+      +(exams.length?exams.map(e=>'<div class="schedule-row"><div><div class="schedule-date mono">'+esc(fmtDate(e.date))+'</div><div class="schedule-label">'+esc(cleanDash(e.label))+'</div>'+(e.location?'<div class="schedule-loc">'+esc(cleanDash(e.location))+'</div>':'')+'</div></div>').join(''):'<p class="small subtle" style="padding:16px 0">Chưa có lịch thi tốt nghiệp đang mở</p>')
       +'</div>';
     return '<section class="card schedule-board"><div class="schedule-single">'+col+'</div></section>';
   }
 
   function renderStudent(){
-    const t=state.examType,isTN=t==='TN';
-    const title=isTN?'Đăng ký thi tốt nghiệp':'Đăng ký thi sát hạch';
     const noticeText=cleanDash((state.boot.notice||'').trim());
     const showNotice=noticeText&&noticeText!=='Vui lòng kiểm tra thông tin trước khi đăng ký. Không hỗ trợ tự đổi ngày thi sau khi đăng ký.';
     $('app').innerHTML='<div class="shell">'
-      +'<section id="lookup-card" class="card lookup-card lookup-card-'+t+'">'
-      +'<div class="card-head"><h1>'+title+'</h1></div>'
+      +'<section id="lookup-card" class="card lookup-card lookup-card-TN">'
+      +'<div class="card-head"><h1>Đăng ký thi tốt nghiệp</h1></div>'
       +'<form id="lookup-form" class="card-body" style="padding-top:0">'
       +'<div class="lookup-form">'
       +'<div class="field"><label for="cccd">Số CCCD / CMND</label>'
@@ -805,13 +787,12 @@
       +'<div id="lookup-message" class="notice" role="alert"></div>'
       +(showNotice?'<div class="notice warning">'+esc(noticeText)+'</div>':'')
       +'</form></section>'
-      +'<div id="student-result">'+(state.view?studentResult(state.view):publicSchedules(t))+'</div>'
+      +'<div id="student-result">'+(state.view?studentResult(state.view):publicSchedules())+'</div>'
       +'</div>';
   }
 
   function studentResult(v){
     const s=v.student;
-    const shText=s.passed?'Đã đạt':cleanDash((s.statuses&&s.statuses[1]&&s.statuses[1].value)||'Chưa đạt');
     return '<section class="card profile-card section-space" id="student-profile"><div class="card-body">'
       +'<div class="profile-head"><h2>'+esc(s.name)+'</h2><span class="small subtle mono">CCCD '+esc(s.maskedCccd)+'</span></div>'
       +'<dl class="details">'
@@ -821,12 +802,46 @@
       +'</dl>'
       +'<div class="status-strip">'
       +'<div class="status-item status-item-TN"><span class="label">Tốt nghiệp:</span><span class="val '+(s.graduated?'ok':'')+'"><span class="dot"></span>'+(s.graduated?'Đã tốt nghiệp':'Chưa tốt nghiệp')+'</span></div>'
-      +'<div class="status-item status-item-SH"><span class="label">Sát hạch:</span><span class="val '+(s.passed?'ok':'')+'"><span class="dot"></span>'+esc(shText)+'</span></div>'
       +'</div>'
       +'</div></section>'
-      +'<div class="exam-single">'+examCard(state.examType,v)+'</div>';
+      +'<div class="exam-single">'+examCard(v)+'</div>';
   }
 
+  function parseCourseCode(className){
+    const s=String(className==null?'':className).trim().toUpperCase().replace(/\s+/g,'');
+    if(!s)return null;
+    const m=s.match(/^([A-Z0-9-]*[A-Z-])(\d+)$/);
+    return m?{prefix:m[1],number:Number(m[2]),raw:s}:null;
+  }
+  function evaluateExamCourse(exam,className){
+    const cr=exam&&exam.courseRules;
+    if(!cr||!Array.isArray(cr.rules)||!cr.rules.length)return 'ELIGIBLE';
+    const parsed=parseCourseCode(className);
+    const rule=parsed?cr.rules.find(r=>r.prefix===parsed.prefix):null;
+    if(!parsed||!rule)return cr.blockUnmatched!==false?'EXPIRED':'ELIGIBLE';
+    if(rule.expiredMax!=null&&parsed.number<=rule.expiredMax)return 'EXPIRED';
+    if(rule.waitMin!=null&&parsed.number>=rule.waitMin)return 'WAIT_ONLY';
+    return 'ELIGIBLE';
+  }
+  function examIsOpenActive(e,now=Date.now()){
+    const today=new Date(now+7*3600000).toISOString().slice(0,10);
+    return Boolean(e&&e.type==='TN'&&!e.archived&&e.open&&e.date>=today&&(!e.cutoff||new Date(e.cutoff+':00+07:00').getTime()>now));
+  }
+  function evaluateStudentCourseAccess(exams,className){
+    const openActive=(exams||[]).filter(e=>examIsOpenActive(e));
+    const selectableExams=[];
+    let hasWaitOnly=false,expiredCount=0;
+    for(const e of openActive){
+      const status=evaluateExamCourse(e,className);
+      if(status==='EXPIRED')expiredCount++;
+      else if(status==='WAIT_ONLY')hasWaitOnly=true;
+      else if(Number(e.registered||0)<Number(e.capacity||0))selectableExams.push(e);
+    }
+    const hasOpenExam=openActive.length>0;
+    const allExpired=hasOpenExam&&expiredCount===openActive.length;
+    const canWait=hasOpenExam&&!allExpired;
+    return {hasOpenExam,selectableExams,allExpired,canWait,waitOnly:canWait&&!selectableExams.length&&hasWaitOnly};
+  }
   function isWaitingReg(r){return Boolean(r&&(r.waiting||r.status==='CHỜ THI TỐT NGHIỆP'))}
   function isClosedReg(r,v){
     if(!r||isWaitingReg(r))return false;
@@ -838,32 +853,31 @@
     return ex.date<today||(Boolean(ex.cutoff)&&new Date(ex.cutoff+':00+07:00').getTime()<=now);
   }
 
-  function examCard(type,v){
-    const blocked=type==='TN'?v.student.graduated:v.student.passed;
-    const regs=(v.registrations||[]).filter(r=>r.type===type&&r.status!=='CANCELLED'&&r.status!=='ĐÃ HỦY');
+  function examCard(v){
+    const type='TN',blocked=v.student.graduated;
+    const regs=(v.registrations||[]).filter(r=>r.type==='TN'&&r.status!=='CANCELLED'&&r.status!=='ĐÃ HỦY');
     const waitingReg=regs.find(isWaitingReg)||null;
     const openReg=regs.find(r=>!isWaitingReg(r)&&!isClosedReg(r,v))||null;
     const closedRegs=regs.filter(r=>!isWaitingReg(r)&&isClosedReg(r,v));
     const reg=waitingReg||openReg||regs[0]||null;
     const waiting=Boolean(waitingReg);
     const reRegistering=!waiting&&!openReg&&closedRegs.length>0;
-    const choices=(v.exams||[]).filter(e=>e.type===type&&e.available);
-    const otherType=type==='TN'?'SH':'TN';
-    const otherReg=(v.registrations||[]).find(r=>r.type===otherType&&r.status!=='CANCELLED'&&r.status!=='ĐÃ HỦY');
-    const blockedByOther=!regs.length&&Boolean(otherReg);
+    const access=evaluateStudentCourseAccess(v.exams,v.student.className);
+    const choices=access.selectableExams;
+    const courseLabel=v.student.className||'của bạn';
 
     let statusTag='<span class="tag">Chưa đăng ký</span>';
-    if(blocked)statusTag='<span class="tag tag-green"><span class="dot"></span>'+(type==='TN'?'Đã tốt nghiệp':'Đã đạt')+'</span>';
+    if(blocked)statusTag='<span class="tag tag-green"><span class="dot"></span>Đã tốt nghiệp</span>';
     else if(waiting)statusTag='<span class="tag tag-amber"><span class="dot"></span>Đang chờ lịch</span>';
     else if(openReg)statusTag='<span class="tag tag-green"><span class="dot"></span>Đã đăng ký</span>';
+    else if(access.allExpired&&!reRegistering)statusTag='<span class="tag tag-red"><span class="dot"></span>Hết hạn hồ sơ</span>';
     else if(reRegistering)statusTag='<span class="tag tag-amber"><span class="dot"></span>Kỳ trước đã đóng</span>';
-    else if(blockedByOther)statusTag='<span class="tag tag-amber"><span class="dot"></span>Không thể đăng ký</span>';
 
     const priorClosed=closedRegs.filter(r=>r!==reg);
     const receiptTone=waiting||(reRegistering&&!blocked);
     const receiptTagText=waiting?'Đang chờ thi tốt nghiệp':(reRegistering&&!blocked)?'Kỳ trước đã đóng':'Đã ghi nhận đăng ký';
     const receiptHint=waiting
-      ?'Chọn ngày thi bên dưới rồi cập nhật khi sẵn sàng'
+      ?(choices.length?'Chọn ngày thi bên dưới rồi cập nhật khi sẵn sàng':'Đang ghi nhận chờ đợt thi tốt nghiệp sau')
       :reRegistering
         ?'Kỳ thi đã đăng ký trước đó đã đóng. Bạn có thể đăng ký ngày thi tiếp theo bên dưới'
         :'Liên hệ trung tâm nếu cần đổi lịch';
@@ -872,62 +886,47 @@
       +'<span class="tag '+(receiptTone?'tag-amber':'tag-green')+'">'+receiptTagText+'</span>'
       +(waiting?'<div class="exam-date">Chờ đợt thi tốt nghiệp sau</div>':'<div class="exam-date mono">'+esc(fmtDate(reg.examDate))+'</div><div class="exam-location">'+esc(cleanDash(reg.examLabel||typeName(type)))+'</div>')
       +'<div class="receipt-meta">'
-      +(reg.phone?'<div><span class="muted">Số điện thoại:</span> <span class="mono">'+esc(reg.phone)+'</span></div>':'')
       +(reg.teacher?'<div><span class="muted">Giáo viên:</span> '+esc(reg.teacher)+'</div>':'')
-      +(reg.message?'<div><span class="muted">Ghi chú:</span> '+esc(reg.message)+'</div>':'')
       +(priorClosed.length?'<div class="small muted">Các đợt đã đóng trước đó: '+priorClosed.map(r=>esc(fmtDate(r.examDate)+' - '+cleanDash(r.examLabel||typeName(type)))).join('; ')+'</div>':'')
       +'</div></div>'
       +(!blocked?'<p class="small subtle" style="margin-top:12px">'+receiptHint+'</p>':'')
       :'';
 
     let formBlock='';
-    if(blockedByOther){
-      const reason=type==='TN'
-        ?'Học viên đã đăng ký thi sát hạch nên không thể đăng ký thi tốt nghiệp.'
-        :'Học viên đã đăng ký thi tốt nghiệp nên không thể đăng ký thi sát hạch.';
-      formBlock='<div class="notice warning" style="margin-top:12px">'+esc(reason)+'</div>'
-        +'<div class="no-print" style="margin-top:12px"><a class="btn btn-sm" href="'+esc(routeHref(otherType))+'" data-nav="'+otherType+'">Xem đăng ký '+typeName(otherType).toLowerCase()+'</a></div>';
-    }else if(!blocked&&(!reg||waiting||reRegistering)){
-      const canShowForm=choices.length>0||(type==='TN'&&!reRegistering);
-      if(!canShowForm){
-        formBlock='<div class="notice">'+(reRegistering?'Chưa có lịch '+typeName(type).toLowerCase()+' tiếp theo đang mở':'Chưa có lịch '+typeName(type).toLowerCase()+' đang mở')+'</div>';
+    if(!blocked&&(!reg||waiting||reRegistering)){
+      if(!access.hasOpenExam){
+        formBlock='<div class="notice">'+(reRegistering?'Chưa có lịch thi tốt nghiệp tiếp theo đang mở':'Chưa có lịch thi tốt nghiệp đang mở')+'</div>';
+      }else if(access.allExpired){
+        formBlock='<div class="notice error">Hồ sơ khóa '+esc(courseLabel)+' đã hết hạn, không thể đăng ký thi tốt nghiệp.</div>';
+      }else if(reRegistering&&!choices.length){
+        formBlock='<div class="notice warning">'+(access.waitOnly?'Khóa '+esc(courseLabel)+' chưa đến ngày thi của đợt tiếp theo đang mở.':'Chưa có lịch thi tốt nghiệp tiếp theo đang mở.')+'</div>';
       }else{
         const prefillTeacher=(waiting||reRegistering)&&reg&&reg.teacher?reg.teacher:'';
-        const prefillPhone=type==='SH'&&reRegistering&&reg&&reg.phone?reg.phone:'';
-        const teacherInput='<div class="field"><label for="registration-teacher-'+type+'">Giáo viên hướng dẫn</label>'
-          +'<input id="registration-teacher-'+type+'" type="text" autocomplete="off" required maxlength="120" value="'+esc(prefillTeacher)+'" placeholder="Họ tên giáo viên"></div>';
+        const teacherInput='<div class="field"><label for="registration-teacher-TN">Giáo viên hướng dẫn</label>'
+          +'<input id="registration-teacher-TN" type="text" autocomplete="off" required maxlength="120" value="'+esc(prefillTeacher)+'" placeholder="Họ tên giáo viên"></div>';
 
-        const tnExtra=type==='TN'&&!reRegistering
+        const tnExtra=!reRegistering
           ?'<label class="wait-box '+(waiting?'selected':'')+'" id="wait-box-TN"><input id="waiting-TN" type="checkbox" '+(waiting?'checked':'')+'><span>Chờ đợt thi sau (kiểm tra hồ sơ trước)</span></label>'
           :'';
 
-        const shExtra=type==='SH'
-          ?'<div class="field"><label for="registration-phone">Số điện thoại</label><input id="registration-phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" pattern="[+0-9() .-]{9,20}" value="'+esc(prefillPhone)+'" placeholder="0901234567"></div>'
-          :'';
-
-        const shMsg=type==='SH'
-          ?'<div class="field"><label for="registration-message">Ghi chú <span class="subtle small">(tùy chọn)</span></label><textarea id="registration-message" maxlength="1000" placeholder="Lời nhắn gửi trung tâm"></textarea></div>'
-          :'';
-
         const selectHtml=choices.length
-          ?'<div class="field"><label for="exam-'+type+'">'+(reRegistering?'Ngày thi tiếp theo':'Ngày thi')+'</label><select id="exam-'+type+'" '+(type==='TN'&&waiting?'disabled':'')+'><option value="">Chọn ngày thi</option>'+choices.map(e=>'<option value="'+esc(e.id)+'">'+esc(examChoice(e))+'</option>').join('')+'</select></div><div id="exam-detail-'+type+'"></div>'
-          :'<div class="notice warning">Chưa có ngày thi cụ thể. Có thể chọn chờ đợt thi sau bên dưới</div>';
+          ?'<div class="field"><label for="exam-TN">'+(reRegistering?'Ngày thi tiếp theo':'Ngày thi')+'</label><select id="exam-TN" '+(waiting?'disabled':'')+'><option value="">Chọn ngày thi</option>'+choices.map(e=>'<option value="'+esc(e.id)+'">'+esc(examChoice(e))+'</option>').join('')+'</select></div><div id="exam-detail-TN"></div>'
+          :'<div class="notice warning">'+(access.waitOnly?'Khóa '+esc(courseLabel)+' chưa đến ngày thi. Chỉ được tích vào ô Chờ đợt thi sau (kiểm tra hồ sơ trước).':'Hiện các đợt thi đang đủ chỗ. Có thể tích chọn chờ đợt thi sau bên dưới.')+'</div>';
 
-        formBlock='<form id="registration-'+type+'" class="registration-form '+(reg?'section-space':'')+'">'
+        const btnLabel=waiting?'Cập nhật lựa chọn':reRegistering?'Đăng ký ngày tiếp theo':(!choices.length?'Đăng ký chờ đợt thi sau':'Đăng ký thi tốt nghiệp');
+        formBlock='<form id="registration-TN" class="registration-form '+(reg?'section-space':'')+'">'
           +selectHtml
           +tnExtra
-          +shExtra
           +teacherInput
-          +shMsg
-          +'<div class="submit-row"><button class="btn btn-primary btn-wide" type="button" data-action="register" data-type="'+type+'">'+(waiting?'Cập nhật lựa chọn':reRegistering?'Đăng ký ngày tiếp theo':'Đăng ký '+typeName(type).toLowerCase())+'</button></div>'
+          +'<div class="submit-row"><button class="btn btn-primary btn-wide" type="button" data-action="register" data-type="TN">'+btnLabel+'</button></div>'
           +'</form>';
       }
     }
 
-    return '<section class="card exam-card exam-card-'+type+'">'
-      +'<div class="exam-card-head"><h3>'+typeName(type)+'</h3>'+statusTag+'</div>'
+    return '<section class="card exam-card exam-card-TN">'
+      +'<div class="exam-card-head"><h3>Thi tốt nghiệp</h3>'+statusTag+'</div>'
       +'<div class="exam-card-body">'
-      +(blocked?'<p class="small muted">Đã hoàn thành, không cần đăng ký thêm</p>'+(type==='TN'&&!v.student.passed?'<div class="no-print" style="margin-top:12px"><a class="btn btn-sm" href="'+esc(routeHref('SH'))+'" data-nav="SH">Chuyển sang đăng ký thi sát hạch</a></div>':''):'')
+      +(blocked?'<p class="small muted">Đã hoàn thành, không cần đăng ký thêm</p>':'')
       +receiptBlock
       +formBlock
       +'</div></section>';
@@ -964,17 +963,27 @@
       $('app').innerHTML='<div class="boot-error card"><h2>Chưa tải được trang quản trị</h2><div class="notice error">'+esc(e.message)+'</div><button class="btn section-space" data-action="retry-admin">Thử lại</button></div>';
     }
   }
+  function formatCourseRulesSummary(cr){
+    if(!cr||!Array.isArray(cr.rules)||!cr.rules.length)return '';
+    const parts=cr.rules.map(r=>{
+      const segs=[];
+      if(r.expiredMax!=null)segs.push('≤'+r.expiredMax+' hết hạn');
+      if(r.waitMin!=null)segs.push('≥'+r.waitMin+' chờ sau');
+      return r.prefix+': '+segs.join(', ');
+    });
+    return parts.join(' · ')+(cr.blockUnmatched!==false?' · chặn khóa khác':'');
+  }
   function renderAdmin(){
-    const a=state.admin,ex=a.exams||[],stats=a.stats||{},sync=a.syncStats||{};
+    const a=state.admin,ex=(a.exams||[]).filter(e=>e.type==='TN'),stats=a.stats||{},sync=a.syncStats||{};
     const syncBar=(sync.sourceRows!=null||sync.lastSourceSyncAt||sync.lastOutboxSyncAt)
       ?'<div class="sync-bar">'
         +'<span><strong>TONG_HOP:</strong> '+esc(sync.sourceRows||0)+' học viên'+(sync.lastSourceSyncAt?' (đồng bộ '+esc(fmtTime(sync.lastSourceSyncAt))+')':'')+'</span>'
         +'<span><strong>Đẩy về Sheets:</strong> '+(sync.pendingRegistrationsSync?'còn '+esc(sync.pendingRegistrationsSync)+' lượt chờ':'đã khớp')+(sync.lastOutboxSyncAt?' · '+esc(fmtTime(sync.lastOutboxSyncAt)):'')+'</span>'
         +'</div>'
       :'';
-    $('app').innerHTML='<div class="staff-shell">'+staffHeader('Quản lý đăng ký thi')
+    $('app').innerHTML='<div class="staff-shell">'+staffHeader('Quản lý đăng ký thi tốt nghiệp')
       +'<div class="stat-grid">'
-      +'<div class="card stat-card"><p>Tổng đăng ký</p><strong class="mono">'+esc(stats.total==null?ex.reduce((n,e)=>n+Number(e.registered||0),0):stats.total)+'</strong></div>'
+      +'<div class="card stat-card"><p>Tổng đăng ký</p><strong class="mono">'+esc(stats.TN==null?(stats.total==null?ex.reduce((n,e)=>n+Number(e.registered||0),0):stats.total):stats.TN)+'</strong></div>'
       +'<div class="card stat-card"><p>Kỳ thi đang mở</p><strong class="mono">'+ex.filter(e=>e.open&&e.available).length+'</strong></div>'
       +'<div class="card stat-card"><p>Chỗ còn nhận</p><strong class="mono">'+ex.filter(e=>e.available).reduce((n,e)=>n+Number(e.remaining||0),0)+'</strong></div>'
       +'</div>'
@@ -987,17 +996,16 @@
     if(state.tab==='registrations')loadRegistrations();
   }
   function schedulesPanel(){
-    const exams=(state.admin.exams||[]).filter(e=>!e.archived);
-    return '<section class="card table-card"><div class="card-head head-line"><h2>Lịch thi</h2><button class="btn btn-primary btn-sm" data-action="new-exam">'+icon('plus',16)+'Thêm kỳ thi</button></div><div class="table-scroll"><table><thead><tr><th>Kỳ thi</th><th>Ngày &amp; địa điểm</th><th>Số lượng</th><th>Hạn đăng ký</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>'
-      +exams.map(e=>'<tr><td><div>'+esc(cleanDash(e.label||typeName(e.type)))+'</div><div class="small subtle">'+typeName(e.type)+'</div></td><td><div class="mono">'+esc(fmtDate(e.date))+'</div><div class="small subtle">'+esc(cleanDash(e.location||'Chưa đặt địa điểm'))+'</div></td><td style="min-width:128px"><div class="mono">'+esc(e.registered||0)+' / '+esc(e.capacity)+'</div><div class="progress-meter"><span style="width:'+Math.min(100,Math.max(0,Number(e.registered||0)/Math.max(1,Number(e.capacity))*100))+'%"></span></div><span class="small subtle num">Còn '+esc(e.remaining==null?Math.max(0,e.capacity-(e.registered||0)):e.remaining)+'</span></td><td class="mono small">'+esc(e.cutoff?fmtTime(e.cutoff):'Không đặt hạn')+'</td><td><span class="tag '+(e.available?'tag-green':e.open?'tag-amber':'')+'">'+(e.available?'Đang mở':e.open?'Đủ chỗ / hết hạn':'Đã đóng')+'</span></td><td><div class="table-actions"><button class="btn btn-sm" data-action="edit-exam" data-id="'+esc(e.id)+'">Sửa</button><button class="btn btn-sm" data-action="toggle-exam" data-id="'+esc(e.id)+'">'+(e.open?'Đóng':'Mở')+'</button><button class="btn btn-sm" data-action="delete-exam" data-id="'+esc(e.id)+'">Lưu trữ</button></div></td></tr>').join('')
+    const exams=(state.admin.exams||[]).filter(e=>e.type==='TN'&&!e.archived);
+    return '<section class="card table-card"><div class="card-head head-line"><h2>Lịch thi tốt nghiệp</h2><button class="btn btn-primary btn-sm" data-action="new-exam">'+icon('plus',16)+'Thêm kỳ thi</button></div><div class="table-scroll"><table><thead><tr><th>Kỳ thi</th><th>Ngày &amp; địa điểm</th><th>Số lượng</th><th>Hạn đăng ký</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>'
+      +exams.map(e=>{const rs=formatCourseRulesSummary(e.courseRules);return '<tr><td><div>'+esc(cleanDash(e.label||typeName(e.type)))+'</div>'+(rs?'<div class="small subtle">'+esc(rs)+'</div>':'')+'</td><td><div class="mono">'+esc(fmtDate(e.date))+'</div><div class="small subtle">'+esc(cleanDash(e.location||'Chưa đặt địa điểm'))+'</div></td><td style="min-width:128px"><div class="mono">'+esc(e.registered||0)+' / '+esc(e.capacity)+'</div><div class="progress-meter"><span style="width:'+Math.min(100,Math.max(0,Number(e.registered||0)/Math.max(1,Number(e.capacity))*100))+'%"></span></div><span class="small subtle num">Còn '+esc(e.remaining==null?Math.max(0,e.capacity-(e.registered||0)):e.remaining)+'</span></td><td class="mono small">'+esc(e.cutoff?fmtTime(e.cutoff):'Không đặt hạn')+'</td><td><span class="tag '+(e.available?'tag-green':e.open?'tag-amber':'')+'">'+(e.available?'Đang mở':e.open?'Đủ chỗ / hết hạn':'Đã đóng')+'</span></td><td><div class="table-actions"><button class="btn btn-sm" data-action="edit-exam" data-id="'+esc(e.id)+'">Sửa</button><button class="btn btn-sm" data-action="toggle-exam" data-id="'+esc(e.id)+'">'+(e.open?'Đóng':'Mở')+'</button><button class="btn btn-sm" data-action="delete-exam" data-id="'+esc(e.id)+'">Lưu trữ</button></div></td></tr>';}).join('')
       +(exams.length?'':'<tr><td colspan="6"><div class="empty"><h3>Chưa có kỳ thi</h3><p class="small">Thêm lịch thi để bắt đầu</p></div></td></tr>')
       +'</tbody></table></div><div id="admin-message" class="notice" role="alert" style="margin:0 24px 20px"></div></section>';
   }
   function registrationsPanel(){
     const l=state.list;
-    const ex=(state.admin&&state.admin.exams||state.boot.exams||[]).filter(e=>e.type===l.type);
+    const ex=(state.admin&&state.admin.exams||state.boot.exams||[]).filter(e=>e.type==='TN');
     return '<section class="card"><div class="card-body"><form id="list-filter" class="toolbar">'
-      +'<div class="field"><label for="list-type">Loại thi</label><select id="list-type"><option value="TN" '+(l.type==='TN'?'selected':'')+'>Thi tốt nghiệp</option><option value="SH" '+(l.type==='SH'?'selected':'')+'>Thi sát hạch</option></select></div>'
       +'<div class="field"><label for="list-exam">Kỳ thi</label><select id="list-exam"><option value="">Tất cả kỳ thi</option>'+ex.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===l.examId?'selected':'')+'>'+esc(fmtDate(e.date)+' - '+cleanDash(e.label))+'</option>').join('')+'</select></div>'
       +'<div class="field search-query"><label for="list-query">Tìm học viên (tên, CCCD, khóa, GV)</label><input id="list-query" value="'+esc(l.query)+'" placeholder="Nhập tên không dấu hoặc CCCD" autocomplete="off"></div>'
       +'<button class="btn btn-primary" type="submit">'+icon('search',16)+'Tìm</button>'
@@ -1011,7 +1019,7 @@
       +matches.map(m=>'<button type="button" class="match-item" data-action="pick-student" data-ref="'+esc(m.ref)+'" data-cccd="'+esc(m.cccd||'')+'">'
         +'<div><strong>'+esc(m.name)+'</strong> <span class="mono small muted">'+esc(m.maskedCccd)+'</span>'
         +'<div class="small muted">'+esc([m.className,m.license,m.teacher].filter(Boolean).join(' · '))+'</div></div>'
-        +'<div class="inline-actions"><span class="tag '+(m.graduated?'tag-green':'')+'">'+(m.graduated?'Đã TN':'Chưa TN')+'</span><span class="tag '+(m.passed?'tag-green':'')+'">'+(m.passed?'Đạt SH':'Chưa SH')+'</span></div>'
+        +'<div class="inline-actions"><span class="tag '+(m.graduated?'tag-green':'')+'">'+(m.graduated?'Đã TN':'Chưa TN')+'</span></div>'
         +'</button>').join('')
       +'</div></section>';
   }
@@ -1027,7 +1035,6 @@
       ['teacher','Giáo viên'],
       ['examDate','Ngày thi'],
       ['examLabel','Tên kỳ thi'],
-      ...(state.list.type==='SH'&&authIs('admin')?[['phone','Điện thoại'],['message','Ghi chú']]:[]),
       ['status','Trạng thái']
     ];
     $('registration-table').innerHTML='<div class="table-scroll"><table><thead><tr>'+keys.map(x=>'<th>'+x[1]+'</th>').join('')+'</tr></thead><tbody>'
@@ -1067,8 +1074,8 @@
     }
   }
   async function searchRegistrations(){
-    if(!$('list-type')||!$('list-exam')||!$('list-query'))return;
-    state.list.type=$('list-type').value;state.list.examId=$('list-exam').value;state.list.query=$('list-query').value.trim();state.list.page=1;
+    if(!$('list-exam')||!$('list-query'))return;
+    state.list.type='TN';state.list.examId=$('list-exam').value;state.list.query=$('list-query').value.trim();state.list.page=1;
     state.staffStudent=null;state.staffMatches=[];
     if($('staff-result'))$('staff-result').innerHTML='';
     if($('staff-matches'))$('staff-matches').innerHTML='';
@@ -1111,9 +1118,44 @@
     const focus=$('modal-root').querySelector('input,select,button');if(focus)focus.focus();
   }
   function closeModal(){$('modal-root').innerHTML=''}
+  function ruleRowHtml(r={}){
+    return '<div class="rule-row">'
+      +'<input type="text" class="rule-prefix" value="'+esc(r.prefix||'')+'" maxlength="20" placeholder="VD: B01K">'
+      +'<input type="number" class="rule-exp" min="0" max="999999" value="'+esc(r.expiredMax!=null?r.expiredMax:'')+'" placeholder="Số ≤">'
+      +'<input type="number" class="rule-wait" min="0" max="999999" value="'+esc(r.waitMin!=null?r.waitMin:'')+'" placeholder="Số ≥">'
+      +'<button type="button" class="btn btn-sm" data-action="remove-rule-row" aria-label="Xóa dòng">&times;</button>'
+      +'</div>';
+  }
+  function collectCourseRules(){
+    const box=$('course-rules-rows');if(!box)return null;
+    const rows=[...box.querySelectorAll('.rule-row')];
+    const rules=[],seen=new Set();
+    for(const row of rows){
+      const pRaw=row.querySelector('.rule-prefix').value.trim().toUpperCase().replace(/\s+/g,'');
+      const expRaw=row.querySelector('.rule-exp').value.trim();
+      const waitRaw=row.querySelector('.rule-wait').value.trim();
+      if(expRaw===''&&waitRaw==='')continue;
+      if(!pRaw||!/^[A-Z0-9-]{1,20}$/.test(pRaw))throw new Error('Nhập đầu khóa hợp lệ (ví dụ: B01K, BK, C1K).');
+      if(seen.has(pRaw))throw new Error('Đầu khóa '+pRaw+' bị trùng.');
+      seen.add(pRaw);
+      const expiredMax=expRaw===''?null:Number(expRaw);
+      const waitMin=waitRaw===''?null:Number(waitRaw);
+      if(expiredMax!==null&&(!Number.isInteger(expiredMax)||expiredMax<0))throw new Error('Mốc khóa hết hạn không hợp lệ cho '+pRaw+'.');
+      if(waitMin!==null&&(!Number.isInteger(waitMin)||waitMin<0))throw new Error('Mốc khóa chỉ chờ đợt sau không hợp lệ cho '+pRaw+'.');
+      if(expiredMax!==null&&waitMin!==null&&expiredMax>=waitMin)throw new Error('Đầu khóa '+pRaw+': mốc hết hạn phải nhỏ hơn mốc chỉ chờ đợt thi sau.');
+      rules.push({prefix:pRaw,expiredMax,waitMin});
+    }
+    if(!rules.length)return null;
+    const blockEl=$('exam-block-unmatched');
+    return {rules,blockUnmatched:blockEl?blockEl.checked:true};
+  }
   function examModal(exam){
-    const e=exam||{type:'TN',date:'',label:'',location:'',capacity:100,cutoff:'',open:false};
-    modal(exam?'Sửa kỳ thi':'Thêm kỳ thi','<form id="exam-form" class="form-grid"><input type="hidden" name="id" value="'+esc(e.id||'')+'"><div class="field"><label for="exam-type">Loại thi</label><select id="exam-type" name="type" '+(exam?'disabled':'')+'><option value="TN" '+(e.type==='TN'?'selected':'')+'>Thi tốt nghiệp</option><option value="SH" '+(e.type==='SH'?'selected':'')+'>Thi sát hạch</option></select></div><div class="field"><label for="exam-date">Ngày thi</label><input id="exam-date" name="date" type="date" value="'+esc(e.date||'')+'" required></div><div class="field full"><label for="exam-label">Tên kỳ thi</label><input id="exam-label" name="label" value="'+esc(e.label)+'" required maxlength="120" placeholder="Ví dụ: Thi tốt nghiệp khóa B tháng 12"></div><div class="field full"><label for="exam-location">Địa điểm thi</label><input id="exam-location" name="location" value="'+esc(e.location||'')+'" maxlength="200" placeholder="Sân thi / địa chỉ"></div><div class="field"><label for="exam-capacity">Giới hạn đăng ký</label><input id="exam-capacity" name="capacity" type="number" min="'+Math.max(1,e.registered||0)+'" max="10000" value="'+esc(e.capacity)+'" required></div><div class="field"><label for="exam-cutoff">Hạn đăng ký (tùy chọn)</label><input id="exam-cutoff" name="cutoff" type="datetime-local" value="'+esc(e.cutoff?e.cutoff.slice(0,16):'')+'"><span class="field-help">Theo giờ Việt Nam</span></div><label class="check-row full"><input type="checkbox" name="open" '+(e.open?'checked':'')+'>Mở nhận đăng ký</label></form>','<button class="btn" data-action="close-modal">Hủy</button><button class="btn btn-primary" data-action="save-exam" data-type="'+esc(e.type)+'">Lưu</button>');
+    const e=exam||{type:'TN',date:'',label:'',location:'',capacity:100,cutoff:'',open:false,courseRules:null};
+    const existingRules=e.courseRules&&Array.isArray(e.courseRules.rules)&&e.courseRules.rules.length
+      ?e.courseRules.rules
+      :[{prefix:'B01K'},{prefix:'BK'},{prefix:'C1K'}];
+    const blockUnmatched=!e.courseRules||e.courseRules.blockUnmatched!==false;
+    modal(exam?'Sửa kỳ thi tốt nghiệp':'Thêm kỳ thi tốt nghiệp','<form id="exam-form" class="form-grid"><input type="hidden" name="id" value="'+esc(e.id||'')+'"><input type="hidden" name="type" value="TN"><div class="field full"><label for="exam-date">Ngày thi</label><input id="exam-date" name="date" type="date" value="'+esc(e.date||'')+'" required></div><div class="field full"><label for="exam-label">Tên kỳ thi</label><input id="exam-label" name="label" value="'+esc(e.label)+'" required maxlength="120" placeholder="Ví dụ: Thi tốt nghiệp khóa B tháng 12"></div><div class="field full"><label for="exam-location">Địa điểm thi</label><input id="exam-location" name="location" value="'+esc(e.location||'')+'" maxlength="200" placeholder="Sân thi / địa chỉ"></div><div class="field"><label for="exam-capacity">Giới hạn đăng ký</label><input id="exam-capacity" name="capacity" type="number" min="'+Math.max(1,e.registered||0)+'" max="10000" value="'+esc(e.capacity)+'" required></div><div class="field"><label for="exam-cutoff">Hạn đăng ký (tùy chọn)</label><input id="exam-cutoff" name="cutoff" type="datetime-local" value="'+esc(e.cutoff?e.cutoff.slice(0,16):'')+'"><span class="field-help">Theo giờ Việt Nam</span></div><div class="course-rules-box"><div class="course-rules-head"><div><strong class="small">Giới hạn khóa học (tùy chọn)</strong><div class="small muted">Để trống cả 2 số nếu không giới hạn đầu khóa đó.</div></div><button type="button" class="btn btn-sm" data-action="add-rule-row">+ Thêm đầu khóa</button></div><div class="rule-grid-head"><span>Đầu khóa</span><span>Từ khóa ≤ (hết hạn)</span><span>Từ khóa ≥ (chỉ chờ sau)</span><span></span></div><div id="course-rules-rows" style="display:grid;gap:6px">'+existingRules.map(ruleRowHtml).join('')+'</div><label class="check-row"><input type="checkbox" id="exam-block-unmatched" '+(blockUnmatched?'checked':'')+'>Chặn khóa cũ / đầu khóa ngoài bảng trên (hết hạn hồ sơ)</label></div><label class="check-row full"><input type="checkbox" name="open" '+(e.open?'checked':'')+'>Mở nhận đăng ký</label></form>','<button class="btn" data-action="close-modal">Hủy</button><button class="btn btn-primary" data-action="save-exam" data-type="TN">Lưu</button>');
   }
   function accountModal(account){
     const a=account||{username:'',role:'teacher',enabled:true};
@@ -1121,29 +1163,26 @@
   }
   async function refreshAdmin(){state.admin=await api('adminData',tokenPayload());renderAdmin()}
 
-  function confirmRegistration(type){
-    const form=$('registration-'+type),select=$('exam-'+type),waiting=type==='TN'&&$('waiting-TN')&&$('waiting-TN').checked;
+  function confirmRegistration(){
+    const type='TN',form=$('registration-TN'),select=$('exam-TN'),waiting=$('waiting-TN')&&$('waiting-TN').checked;
     if(!form||!form.reportValidity())return;
-    if(!waiting&&(!select||!select.value)){toast('Chọn ngày thi');if(select)select.focus();return}
-    const ex=!waiting&&state.view.exams.find(e=>e.id===select.value);if(!waiting&&!ex)return;
-    const teacherEl=$('registration-teacher-'+type);
-    const teacher=teacherEl?teacherEl.value.trim():'';
-    const phone=type==='SH'?$('registration-phone').value.trim():'';
-    const message=type==='SH'?$('registration-message').value.trim():'';
-    if(type==='SH'&&!/^(?:0[0-9]{9,10}|(?:\+84|84)[0-9]{9,10})$/.test(phone.replace(/[\s().-]/g,''))){
-      toast('Số điện thoại không hợp lệ (10-11 số hoặc +84)');$('registration-phone').focus();return;
+    if(!waiting&&(!select||!select.value)){
+      toast(select?'Chọn ngày thi':'Tích vào ô Chờ đợt thi sau (kiểm tra hồ sơ trước)');
+      if(select)select.focus();else if($('waiting-TN'))$('waiting-TN').focus();
+      return;
     }
+    const ex=!waiting&&select&&state.view.exams.find(e=>e.id===select.value);if(!waiting&&!ex)return;
+    const teacherEl=$('registration-teacher-TN');
+    const teacher=teacherEl?teacherEl.value.trim():'';
     if(!teacher){toast('Nhập tên giáo viên hướng dẫn');if(teacherEl)teacherEl.focus();return}
-    state.pendingRegistration={type,examId:ex?ex.id:'',waiting,phone,teacher,message};
+    state.pendingRegistration={type,examId:ex?ex.id:'',waiting:Boolean(waiting),phone:'',teacher,message:''};
     modal(
       waiting?'Xác nhận chờ thi tốt nghiệp':'Xác nhận đăng ký thi',
       '<h3>'+esc(state.view.student.name)+'</h3>'
       +'<div class="receipt '+(waiting?'waiting':'')+' section-space">'
-      +(waiting?'<div class="exam-date" style="margin-top:0">Chờ đợt thi tốt nghiệp sau</div>':'<span class="small">'+typeName(type)+'</span><div class="exam-date mono">'+esc(fmtDate(ex.date))+'</div><div>'+esc(cleanDash(ex.label))+'</div>'+(ex.location?'<div class="muted small">'+esc(cleanDash(ex.location))+'</div>':''))
+      +(waiting?'<div class="exam-date" style="margin-top:0">Chờ đợt thi tốt nghiệp sau</div>':'<span class="small">Thi tốt nghiệp</span><div class="exam-date mono">'+esc(fmtDate(ex.date))+'</div><div>'+esc(cleanDash(ex.label))+'</div>'+(ex.location?'<div class="muted small">'+esc(cleanDash(ex.location))+'</div>':''))
       +'<div class="receipt-meta">'
-      +(phone?'<div><span class="muted">Số điện thoại:</span> <span class="mono">'+esc(phone)+'</span></div>':'')
       +'<div><span class="muted">Giáo viên:</span> '+esc(teacher)+'</div>'
-      +(message?'<div><span class="muted">Ghi chú:</span> '+esc(message)+'</div>':'')
       +'</div></div>'
       +'<p class="small muted" style="margin-top:16px">Sau khi xác nhận, học viên không thể tự đổi ngày thi trong khi đợt thi này đang mở</p>',
       '<button class="btn" data-action="close-modal">Quay lại</button><button class="btn btn-primary" data-action="commit-registration">'+(waiting?'Xác nhận chờ thi':'Xác nhận đăng ký')+'</button>'
@@ -1155,16 +1194,16 @@
     try{
       let rows=[],page=1,total=Infinity;
       while(rows.length<total){
-        const r=await api('listRegistrations',tokenPayload({type:state.list.type,examId:state.list.examId,query:state.list.query,page,export:true}));
+        const r=await api('listRegistrations',tokenPayload({type:'TN',examId:state.list.examId,query:state.list.query,page,export:true}));
         rows=rows.concat(r.rows||[]);total=Number(r.total||0);if(!(r.rows||[]).length)break;page++;
         if(page>1000)throw new Error('Danh sách quá lớn. Hãy lọc theo từng kỳ thi để xuất.');
       }
-      const columns=[['createdAt','Thời gian đăng ký'],['name','Họ và tên'],['cccd','Căn cước'],['dob','Ngày sinh'],['className','Khóa học'],['license','Hạng'],['recruitmentTeacher','GV tuyển sinh'],['teacher','Giáo viên'],['examDate','Ngày thi'],['examLabel','Kỳ thi'],...(state.list.type==='SH'&&authIs('admin')?[['phone','Số điện thoại học viên'],['message','Lời nhắn']]:[]),['status','Trạng thái']];
+      const columns=[['createdAt','Thời gian đăng ký'],['name','Họ và tên'],['cccd','Căn cước'],['dob','Ngày sinh'],['className','Khóa học'],['license','Hạng'],['recruitmentTeacher','GV tuyển sinh'],['teacher','Giáo viên'],['examDate','Ngày thi'],['examLabel','Kỳ thi'],['status','Trạng thái']];
       const cell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
       const csv='\ufeff'+[columns.map(c=>cell(c[1])).join(','),...rows.map(r=>columns.map(c=>cell(['dob','examDate'].includes(c[0])?(r[c[0]]?fmtDate(r[c[0]]):''):c[0]==='createdAt'?fmtTime(r[c[0]]):r[c[0]])).join(','))].join('\r\n');
       const link=document.createElement('a');
       link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
-      link.download=(state.list.type==='TN'?'thi-tot-nghiep':'thi-sat-hach')+'-'+new Date().toISOString().slice(0,10)+'.csv';
+      link.download='thi-tot-nghiep-'+new Date().toISOString().slice(0,10)+'.csv';
       link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
       toast('Đã xuất '+rows.length+' đăng ký.');
     }catch(e){toast(e.message)}finally{setBusy(button,false)}
@@ -1226,17 +1265,16 @@
     if(t.id==='show-password'&&$('password')){$('password').type=t.checked?'text':'password';return}
     if(t.id==='logo-file'){try{await prepareLogo(t.files[0])}catch(e){notice('config-message',e.message)}return}
     if(t.id==='cfg-logo'){t.dataset.logoValue=t.value.trim();showLogoPreview(t.dataset.logoValue);return}
-    if(t.id==='list-type'){invalidateStaffSearch();state.list.type=t.value;state.list.examId='';state.list.query=$('list-query').value;state.list.page=1;if(state.auth.role==='admin')renderAdmin();else renderStaffList();return}
     if(t.id==='list-exam'){clearTimeout(searchTimer);searchRegistrations();return}
     if(t.id==='waiting-TN'){
       const box=$('wait-box-TN');if(box)box.classList.toggle('selected',t.checked);
       if($('exam-TN')){$('exam-TN').disabled=t.checked;if(t.checked){$('exam-TN').value='';if($('exam-detail-TN'))$('exam-detail-TN').innerHTML=''}}
       return;
     }
-    if(t.id==='exam-TN'||t.id==='exam-SH'){
-      const type=t.id.slice(-2),e=state.view.exams.find(e=>e.id===t.value);
-      if(type==='TN'&&e&&$('waiting-TN')){$('waiting-TN').checked=false;const box=$('wait-box-TN');if(box)box.classList.remove('selected')}
-      $('exam-detail-'+type).innerHTML=e?'<div class="exam-detail-box">'+(e.location?'<div><span class="muted">Địa điểm:</span> '+esc(cleanDash(e.location))+'</div>':'')+'<div><span class="muted">Hạn đăng ký:</span> <span class="mono">'+esc(e.cutoff?fmtTime(e.cutoff):'Đến trước ngày thi')+'</span></div></div>':'';
+    if(t.id==='exam-TN'){
+      const e=state.view.exams.find(e=>e.id===t.value);
+      if(e&&$('waiting-TN')){$('waiting-TN').checked=false;const box=$('wait-box-TN');if(box)box.classList.remove('selected')}
+      $('exam-detail-TN').innerHTML=e&&e.location?'<div class="exam-detail-box"><div><span class="muted">Địa điểm:</span> '+esc(cleanDash(e.location))+'</div></div>':'';
     }
   });
 
@@ -1257,11 +1295,13 @@
     if(action==='clear-cccd'){state.cccdInput='';if($('cccd')){$('cccd').value='';$('cccd').focus()}button.hidden=true;notice('lookup-message','');return}
     if(action==='clear-inline'){state.staffStudent=null;state.staffCccd=null;if($('staff-result'))$('staff-result').innerHTML='';notice('staff-message','');return}
     if(action==='clear-matches'){state.staffMatches=[];if($('staff-matches'))$('staff-matches').innerHTML='';return}
+    if(action==='add-rule-row'){const box=$('course-rules-rows');if(box){box.insertAdjacentHTML('beforeend',ruleRowHtml());const last=box.lastElementChild;if(last)last.querySelector('.rule-prefix').focus()}return}
+    if(action==='remove-rule-row'){const row=button.closest('.rule-row');if(row)row.remove();return}
     if(action==='new-exam'){examModal();return}
     if(action==='edit-exam'){examModal(state.admin.exams.find(e=>e.id===button.dataset.id));return}
     if(action==='new-account'){accountModal();return}
     if(action==='edit-account'){accountModal(state.admin.accounts.find(a=>a.username===button.dataset.user));return}
-    if(action==='register'){confirmRegistration(button.dataset.type);return}
+    if(action==='register'){confirmRegistration();return}
     if(action==='export-csv'){exportCsv(button);return}
     if(action==='edit-student-field'){
       const f=state.staffStudent.fields.find(f=>f.column===button.dataset.column);
@@ -1288,7 +1328,7 @@
         if($('staff-result'))$('staff-result').innerHTML=staffStudentView(student);
         notice('staff-message','');
       }
-      else if(action==='save-exam'){const form=$('exam-form');if(!form.reportValidity())return;const fd=new FormData(form);const e={id:fd.get('id')||undefined,type:fd.get('type')||button.dataset.type,date:inputDate(fd.get('date')),label:fd.get('label'),location:fd.get('location'),capacity:Number(fd.get('capacity')),cutoff:inputTime(fd.get('cutoff')),open:fd.get('open')==='on'};const res=await api('saveExam',tokenPayload({exam:e}));closeModal();if(!applyExamsUpdate(res&&res.exams))await refreshAdmin();toast('Đã lưu kỳ thi.');}
+      else if(action==='save-exam'){const form=$('exam-form');if(!form.reportValidity())return;const fd=new FormData(form);const courseRules=collectCourseRules();const e={id:fd.get('id')||undefined,type:'TN',date:inputDate(fd.get('date')),label:fd.get('label'),location:fd.get('location'),capacity:Number(fd.get('capacity')),cutoff:inputTime(fd.get('cutoff')),open:fd.get('open')==='on',courseRules};const res=await api('saveExam',tokenPayload({exam:e}));closeModal();if(!applyExamsUpdate(res&&res.exams))await refreshAdmin();toast('Đã lưu kỳ thi.');}
       else if(action==='toggle-exam'){const e=state.admin.exams.find(e=>e.id===button.dataset.id);const res=await api('saveExam',tokenPayload({exam:Object.assign({},e,{open:!e.open})}));if(!applyExamsUpdate(res&&res.exams))await refreshAdmin();toast(e.open?'Đã đóng đăng ký kỳ thi.':'Đã mở đăng ký kỳ thi.');}
       else if(action==='delete-exam'){const e=state.admin.exams.find(e=>e.id===button.dataset.id);modal('Lưu trữ kỳ thi','<p>Lưu trữ kỳ thi <strong>'+esc(cleanDash(e.label))+'</strong> ngày '+esc(fmtDate(e.date))+'?</p>','<button class="btn" data-action="close-modal">Giữ kỳ thi</button><button class="btn btn-danger" data-action="commit-delete-exam" data-id="'+esc(e.id)+'">Lưu trữ kỳ thi</button>');}
       else if(action==='commit-delete-exam'){const res=await api('deleteExam',tokenPayload({id:button.dataset.id}));closeModal();if(!applyExamsUpdate(res&&res.exams))await refreshAdmin();toast('Đã lưu trữ kỳ thi.');}
@@ -1314,7 +1354,7 @@
     }
   });
 
-  function sourceMapFields(){return [['cccd','Căn cước / CMND'],['name','Họ và tên'],['dob','Ngày sinh'],['className','Lớp / khóa học'],['license','Hạng đào tạo'],['phone','Số điện thoại (nếu có)'],['teacher','GV tuyển sinh'],['graduation','Số quyết định tốt nghiệp'],['driving','Kết quả sát hạch']]}
+  function sourceMapFields(){return [['cccd','Căn cước / CMND'],['name','Họ và tên'],['dob','Ngày sinh'],['className','Lớp / khóa học'],['license','Hạng đào tạo'],['phone','Số điện thoại (nếu có)'],['teacher','GV tuyển sinh'],['graduation','Số quyết định tốt nghiệp']]}
   function outputMapFields(){return [['createdAt','Thời gian đăng ký'],['cccd','Căn cước'],['name','Họ và tên'],['dob','Ngày sinh'],['className','Khóa học'],['license','Hạng'],['phone','Điện thoại'],['recruitmentTeacher','GV tuyển sinh'],['teacher','Giáo viên'],['examDate','Ngày thi'],['examLabel','Tên đợt thi'],['status','Trạng thái'],['message','Lời nhắn']];}
 
   function configPanel(){
@@ -1322,9 +1362,9 @@
     return '<section class="card"><div class="card-head"><h2>Kết nối Google Sheets</h2></div><form id="config-form" class="card-body">'
       +'<div class="form-grid"><div class="field"><label for="cfg-center">Tên trung tâm</label><input id="cfg-center" value="'+esc(c.centerName)+'" required maxlength="150"></div><div class="field"><label for="cfg-notice">Thông báo cho học viên</label><input id="cfg-notice" value="'+esc(c.notice||'')+'" maxlength="1000"></div></div>'
       +'<div class="card-subsection"><h3>Logo trung tâm</h3><div class="form-grid"><div class="field"><label for="logo-file">Chọn ảnh logo</label><input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp"><span class="field-help">PNG, JPG hoặc WebP. Chọn ảnh để xem trước, rồi lưu cấu hình.</span></div><div class="field"><label for="cfg-logo">Đường dẫn ảnh HTTPS (tùy chọn)</label><input id="cfg-logo" value="'+esc(/^https:\/\//i.test(c.logoUrl||'')?c.logoUrl:'')+'" data-logo-value="'+esc(c.logoUrl||'')+'" maxlength="2000" placeholder="https://..."><img id="logo-preview" alt="Logo xem trước" src="'+esc(c.logoUrl||'')+'" style="width:76px;height:76px;object-fit:contain;margin-top:6px" '+(c.logoUrl?'':'hidden')+'></div></div></div>'
-      +'<div class="card-subsection"><h3>Bảng nguồn học viên</h3><div class="form-grid"><div class="field full"><label for="cfg-source-id">Link Google Sheets hoặc mã file nguồn</label><input id="cfg-source-id" value="'+esc(s.spreadsheetId)+'" required autocomplete="off"></div><div class="field"><label for="cfg-source-tab">Tên tab nguồn</label><input id="cfg-source-tab" value="'+esc(s.sheetName)+'" required></div><div class="field"><label for="cfg-header-row">Hàng tiêu đề</label><input id="cfg-header-row" type="number" min="1" max="50" value="'+esc(s.headerRow)+'" required></div></div><button class="btn section-space" type="button" data-action="inspect-source">'+icon('search',16)+'Xem tiêu đề cột đã đồng bộ</button><div id="source-headers" class="help-box" hidden></div><div class="config-map section-space">'+sourceMapFields().map(([k,label])=>'<div class="field"><label for="cfg-source-'+k+'">'+label+'</label><input id="cfg-source-'+k+'" value="'+esc(s.columns[k]||'')+'" pattern="[a-zA-Z]*" maxlength="3" '+(['cccd','name','dob','graduation','driving'].includes(k)?'required':'')+' placeholder="Chữ cột"></div>').join('')+'</div></div>'
-      +'<div class="card-subsection"><h3>Hai file nhận đăng ký</h3><div class="form-grid"><div class="field full"><label for="cfg-target-TN">Link file đăng ký thi tốt nghiệp</label><input id="cfg-target-TN" value="'+esc(d.spreadsheetIds.TN)+'" required autocomplete="off"></div><div class="field full"><label for="cfg-tab-TN">Tên tab nhận đăng ký tốt nghiệp</label><input id="cfg-tab-TN" value="'+esc(d.sheets.TN)+'" required></div><div class="field full"><label for="cfg-target-SH">Link file đăng ký thi sát hạch</label><input id="cfg-target-SH" value="'+esc(d.spreadsheetIds.SH)+'" required autocomplete="off"></div><div class="field full"><label for="cfg-tab-SH">Tên tab nhận đăng ký sát hạch</label><input id="cfg-tab-SH" value="'+esc(d.sheets.SH)+'" required></div></div><div class="config-map section-space">'+outputMapFields().map(([k,label])=>'<div class="field"><label for="cfg-output-'+k+'">'+label+'</label><input id="cfg-output-'+k+'" value="'+esc(d.columns[k]||'')+'" pattern="[a-zA-Z]+" maxlength="3" required></div>').join('')+'</div></div>'
-      +'<div class="card-subsection"><h3>Cột trạng thái hiển thị</h3><div class="field"><label for="cfg-status-columns">Cột | Tên hiển thị</label><textarea id="cfg-status-columns" placeholder="G | Rút hồ sơ&#10;J | Tốt nghiệp&#10;K | Sát hạch">'+esc((s.statusColumns||[]).map(x=>x.column+' | '+x.label).join('\n'))+'</textarea></div><div class="field section-space"><label for="cfg-editable">Cột quản trị viên được phép sửa</label><input id="cfg-editable" value="'+esc((s.editableColumns||[]).join(', '))+'" placeholder="Ví dụ: G, H, I, J, K"></div></div>'
+      +'<div class="card-subsection"><h3>Bảng nguồn học viên</h3><div class="form-grid"><div class="field full"><label for="cfg-source-id">Link Google Sheets hoặc mã file nguồn</label><input id="cfg-source-id" value="'+esc(s.spreadsheetId)+'" required autocomplete="off"></div><div class="field"><label for="cfg-source-tab">Tên tab nguồn</label><input id="cfg-source-tab" value="'+esc(s.sheetName)+'" required></div><div class="field"><label for="cfg-header-row">Hàng tiêu đề</label><input id="cfg-header-row" type="number" min="1" max="50" value="'+esc(s.headerRow)+'" required></div></div><button class="btn section-space" type="button" data-action="inspect-source">'+icon('search',16)+'Xem tiêu đề cột đã đồng bộ</button><div id="source-headers" class="help-box" hidden></div><div class="config-map section-space">'+sourceMapFields().map(([k,label])=>'<div class="field"><label for="cfg-source-'+k+'">'+label+'</label><input id="cfg-source-'+k+'" value="'+esc(s.columns[k]||'')+'" pattern="[a-zA-Z]*" maxlength="3" '+(['cccd','name','dob','graduation'].includes(k)?'required':'')+' placeholder="Chữ cột"></div>').join('')+'</div></div>'
+      +'<div class="card-subsection"><h3>File nhận đăng ký tốt nghiệp</h3><div class="form-grid"><div class="field full"><label for="cfg-target-TN">Link file đăng ký thi tốt nghiệp</label><input id="cfg-target-TN" value="'+esc(d.spreadsheetIds.TN)+'" required autocomplete="off"></div><div class="field full"><label for="cfg-tab-TN">Tên tab nhận đăng ký tốt nghiệp</label><input id="cfg-tab-TN" value="'+esc(d.sheets.TN)+'" required></div></div><div class="config-map section-space">'+outputMapFields().map(([k,label])=>'<div class="field"><label for="cfg-output-'+k+'">'+label+'</label><input id="cfg-output-'+k+'" value="'+esc(d.columns[k]||'')+'" pattern="[a-zA-Z]+" maxlength="3" required></div>').join('')+'</div></div>'
+      +'<div class="card-subsection"><h3>Cột trạng thái hiển thị</h3><div class="field"><label for="cfg-status-columns">Cột | Tên hiển thị</label><textarea id="cfg-status-columns" placeholder="G | Rút hồ sơ&#10;J | Tốt nghiệp">'+esc((s.statusColumns||[]).map(x=>x.column+' | '+x.label).join('\n'))+'</textarea></div><div class="field section-space"><label for="cfg-editable">Cột quản trị viên được phép sửa</label><input id="cfg-editable" value="'+esc((s.editableColumns||[]).join(', '))+'" placeholder="Ví dụ: G, H, I, J"></div></div>'
       +'<div id="config-message" class="notice" role="alert"></div><div class="head-line section-space"><button class="btn btn-primary" type="submit">Lưu cấu hình</button></div></form></section>';
   }
   function extractSheetId(value){const text=value.trim();const match=text.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);return match?match[1]:text}
@@ -1337,7 +1377,7 @@
     c.source.sheetName=$('cfg-source-tab').value.trim();
     c.source.headerRow=Number($('cfg-header-row').value);
     sourceMapFields().forEach(([k])=>c.source.columns[k]=$('cfg-source-'+k).value.trim().toUpperCase());
-    ['TN','SH'].forEach(type=>{c.destination.spreadsheetIds[type]=extractSheetId($('cfg-target-'+type).value);c.destination.sheets[type]=$('cfg-tab-'+type).value.trim()});
+    c.destination.spreadsheetIds.TN=extractSheetId($('cfg-target-TN').value);c.destination.sheets.TN=$('cfg-tab-TN').value.trim();
     outputMapFields().forEach(([k])=>c.destination.columns[k]=$('cfg-output-'+k).value.trim().toUpperCase());
     c.source.statusColumns=$('cfg-status-columns').value.split('\n').filter(x=>x.trim()).map(line=>{const parts=line.split('|');if(parts.length!==2||!parts[0].trim()||!parts[1].trim())throw new Error('Mỗi dòng trạng thái cần có dạng: J | Tốt nghiệp');return {column:parts[0].trim().toUpperCase(),label:parts[1].trim()}});
     c.source.editableColumns=$('cfg-editable').value.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);
@@ -1369,39 +1409,46 @@
     $('source-headers').hidden=false;$('source-headers').textContent=(r.headers||[]).length?(r.headers||[]).map(x=>x.column+': '+x.label).join(' | '):'Chưa đồng bộ tiêu đề từ TONG_HOP.';
   }
 
-  const mockConfig={centerName:'Trung tâm Minh Khang',notice:'',requireDob:false,maxChanges:0,source:{spreadsheetId:'1dA9hBzoPaEVB2n6izORRAoBpx44GkSFGmpteTDPP9iU',sheetName:'TONG_HOP',headerRow:1,columns:{cccd:'A',name:'C',dob:'D',className:'B',license:'L',phone:'',teacher:'F',graduation:'J',driving:'K'},statusColumns:[{column:'G',label:'Tình trạng hồ sơ'},{column:'J',label:'Tốt nghiệp'},{column:'K',label:'Sát hạch'}],editableColumns:['G','J','K']},destination:{spreadsheetIds:{TN:'18ZvpLG4h8dAxnwvyhBs-FlXNmw0TL2g7_OkbrHG9NV8',SH:'1CegfVYRfTPlogVBRKvT_bzQkdxvakhbfVDVkUe4algI'},sheets:{TN:'WEB_DANG_KY',SH:'WEB_DANG_KY'},columns:{createdAt:'D',cccd:'E',name:'F',dob:'G',className:'H',license:'I',phone:'J',recruitmentTeacher:'K',teacher:'L',examDate:'M',examLabel:'N',status:'O',message:'P'}}};
-  const mock={config:mockConfig,exams:[{id:'demo-tn-1',type:'TN',date:'2026-12-05',label:'Tốt nghiệp tháng 12 - Đợt 1',location:'Sân đào tạo của trung tâm',capacity:100,registered:68,open:true,cutoff:'2026-12-03T17:00'},{id:'demo-tn-2',type:'TN',date:'2026-12-12',label:'Tốt nghiệp tháng 12 - Đợt 2',location:'Sân đào tạo của trung tâm',capacity:100,registered:24,open:true,cutoff:'2026-12-10T17:00'},{id:'demo-sh-1',type:'SH',date:'2026-12-19',label:'Sát hạch tháng 12',location:'Trung tâm sát hạch',capacity:150,registered:124,open:true,cutoff:'2026-12-16T17:00'}],accounts:[{username:'admin',role:'admin',enabled:true},{username:'giaovien',role:'teacher',enabled:true}],registrations:[],studentId:'000000000001',sessions:{},fields:{G:'Đang học',J:'',K:''}};
+  const demoDay=d=>new Date(Date.now()+7*3600000+d*86400000).toISOString().slice(0,10);
+  const mockConfig={centerName:'Trung tâm Minh Khang',notice:'',requireDob:false,maxChanges:0,source:{spreadsheetId:'1dA9hBzoPaEVB2n6izORRAoBpx44GkSFGmpteTDPP9iU',sheetName:'TONG_HOP',headerRow:1,columns:{cccd:'A',name:'C',dob:'D',className:'B',license:'L',phone:'',teacher:'F',graduation:'J',driving:'K'},statusColumns:[{column:'G',label:'Tình trạng hồ sơ'},{column:'J',label:'Tốt nghiệp'}],editableColumns:['G','J']},destination:{spreadsheetIds:{TN:'18ZvpLG4h8dAxnwvyhBs-FlXNmw0TL2g7_OkbrHG9NV8',SH:'1CegfVYRfTPlogVBRKvT_bzQkdxvakhbfVDVkUe4algI'},sheets:{TN:'WEB_DANG_KY',SH:'WEB_DANG_KY'},columns:{createdAt:'D',cccd:'E',name:'F',dob:'G',className:'H',license:'I',phone:'J',recruitmentTeacher:'K',teacher:'L',examDate:'M',examLabel:'N',status:'O',message:'P'}}};
+  const mock={config:mockConfig,exams:[{id:'demo-tn-1',type:'TN',date:demoDay(5),label:'Thi tốt nghiệp đợt 1',location:'Sân đào tạo Minh Khang',capacity:100,registered:68,open:true,cutoff:'',courseRules:{rules:[{prefix:'B01K',expiredMax:65,waitMin:90},{prefix:'BK',expiredMax:65,waitMin:88},{prefix:'C1K',expiredMax:55,waitMin:75}],blockUnmatched:true}},{id:'demo-tn-2',type:'TN',date:demoDay(12),label:'Thi tốt nghiệp đợt 2',location:'Sân đào tạo Minh Khang',capacity:100,registered:24,open:true,cutoff:'',courseRules:{rules:[{prefix:'B01K',expiredMax:65,waitMin:90},{prefix:'BK',expiredMax:65,waitMin:88},{prefix:'C1K',expiredMax:55,waitMin:75}],blockUnmatched:true}}],accounts:[{username:'admin',role:'admin',enabled:true},{username:'giaovien',role:'teacher',enabled:true}],registrations:[],studentId:'000000000001',sessions:{},fields:{G:'Đang học',J:''}};
   function mockExamOpen(e){
     const now=Date.now(),today=new Date(now+7*3600000).toISOString().slice(0,10);
     return Boolean(e.open&&!e.archived&&e.date>=today&&(!e.cutoff||new Date(e.cutoff+':00+07:00').getTime()>now));
   }
-  function mockExams(){return mock.exams.map(e=>Object.assign({},e,{remaining:Math.max(0,e.capacity-e.registered),available:mockExamOpen(e)&&e.registered<e.capacity}))}
-  function mockStudent(id){const suffix=id.slice(-1);return {name:'Nguyễn Học Viên '+(suffix==='1'?'Mẫu':suffix==='2'?'Tốt Nghiệp':'Sát Hạch'),dob:'2000-01-01',className:'Khóa B - Tháng 11/2026',license:'B',maskedCccd:'********'+id.slice(-4),graduated:suffix==='2'||/^QĐMK/i.test(mock.fields.J),passed:suffix==='3'||mock.fields.K==='ĐẠT',statuses:[{label:'Tình trạng hồ sơ',value:mock.fields.G},{label:'Sát hạch',value:mock.fields.K||'Chưa có kết quả đạt'}]}}
+  function mockExams(){return mock.exams.filter(e=>e.type==='TN').map(e=>Object.assign({},e,{remaining:Math.max(0,e.capacity-e.registered),available:mockExamOpen(e)&&e.registered<e.capacity}))}
+  function mockStudent(id){const suffix=id.slice(-1);const cls=suffix==='1'?'BK80':suffix==='2'?'BK89':'BK60';return {name:'Nguyễn Học Viên '+(suffix==='1'?'Hợp Lệ':suffix==='2'?'Chờ Đợt Sau':'Hết Hạn'),dob:'2000-01-01',className:cls,license:'B',maskedCccd:'********'+id.slice(-4),graduated:/^QĐMK/i.test(mock.fields.J),statuses:[{label:'Tình trạng hồ sơ',value:mock.fields.G}]}}
   function mockRegClosed(r){if(!r||r.waiting)return false;const ex=mock.exams.find(e=>e.id===r.examId);return !ex||!mockExamOpen(ex)}
-  function mockView(){return {token:'demo-student-'+mock.studentId,student:mockStudent(mock.studentId),registrations:mock.registrations.filter(r=>r.cccd===mock.studentId).slice().reverse().map(r=>Object.assign({},r,{examClosed:mockRegClosed(r)})),exams:mockExams()}}
+  function mockView(){return {token:'demo-student-'+mock.studentId,student:mockStudent(mock.studentId),registrations:mock.registrations.filter(r=>r.cccd===mock.studentId&&r.type==='TN').slice().reverse().map(r=>Object.assign({},r,{examClosed:mockRegClosed(r)})),exams:mockExams()}}
   async function mockApi(action,p){
     await new Promise(r=>setTimeout(r,80));
     if(action==='bootstrap')return {centerName:mock.config.centerName,notice:mock.config.notice,logoUrl:mock.config.logoUrl||'',requireDob:mock.config.requireDob,maxChanges:0,exams:mockExams()};
     if(action==='lookup'){if(!p.token){if(!/^00000000000[123]$/.test(p.cccd))throw new Error('Không tìm thấy học viên.');mock.studentId=p.cccd;}return mockView()}
     if(action==='register'){
+      if((p.type||'TN')!=='TN')throw new Error('Hiện tại cổng chỉ hỗ trợ đăng ký thi tốt nghiệp.');
       const s=mockStudent(mock.studentId);
-      if(p.type==='TN'&&s.graduated)throw new Error('Học viên đã tốt nghiệp, không thể đăng ký tốt nghiệp.');
-      if(p.type==='SH'&&s.passed)throw new Error('Học viên đã đạt sát hạch, không thể đăng ký lại.');
-      const otherType=p.type==='TN'?'SH':'TN';
-      const otherReg=mock.registrations.find(r=>r.cccd===mock.studentId&&r.type===otherType&&r.status!=='CANCELLED'&&r.status!=='ĐÃ HỦY');
-      if(otherReg)throw new Error(p.type==='TN'?'Học viên đã đăng ký thi sát hạch nên không thể đăng ký thi tốt nghiệp.':'Học viên đã đăng ký thi tốt nghiệp nên không thể đăng ký thi sát hạch.');
-      const waiting=p.type==='TN'&&p.waiting;
-      const sameList=mock.registrations.filter(r=>r.cccd===mock.studentId&&r.type===p.type&&r.status!=='CANCELLED'&&r.status!=='ĐÃ HỦY');
+      if(s.graduated)throw new Error('Học viên đã tốt nghiệp, không thể đăng ký tốt nghiệp.');
+      const waiting=p.waiting===true;
+      const sameList=mock.registrations.filter(r=>r.cccd===mock.studentId&&r.type==='TN'&&r.status!=='CANCELLED'&&r.status!=='ĐÃ HỦY');
       const old=sameList.find(r=>r.waiting);
       const openOld=sameList.find(r=>!r.waiting&&!mockRegClosed(r));
       if(openOld)throw new Error('Học viên đã có đăng ký cho đợt thi đang mở.');
       if(waiting&&sameList.length&&!old)throw new Error('Học viên đã từng đăng ký thi tốt nghiệp, vui lòng chọn ngày thi tiếp theo đang mở.');
-      if(p.type==='SH'&&!p.phone)throw new Error('Nhập số điện thoại học viên.');
       if(!p.teacher||!String(p.teacher).trim())throw new Error('Vui lòng nhập tên giáo viên.');
-      const ex=!waiting&&mockExams().find(e=>e.id===p.examId&&e.type===p.type);
+      const access=evaluateStudentCourseAccess(mockExams(),s.className);
+      if(waiting){
+        if(!access.hasOpenExam)throw new Error('Hiện tại trung tâm chưa mở kỳ thi tốt nghiệp nào.');
+        if(access.allExpired)throw new Error('Hồ sơ khóa '+s.className+' đã hết hạn, không thể đăng ký thi tốt nghiệp.');
+      }
+      const ex=!waiting&&mockExams().find(e=>e.id===p.examId&&e.type==='TN');
       if(!waiting&&(!ex||!ex.available))throw new Error('Kỳ thi đã đóng hoặc không còn chỗ.');
+      if(!waiting){
+        const st=evaluateExamCourse(ex,s.className);
+        if(st==='EXPIRED')throw new Error('Hồ sơ khóa '+s.className+' đã hết hạn đối với đợt thi này, không thể đăng ký.');
+        if(st==='WAIT_ONLY')throw new Error('Khóa '+s.className+' chưa đến ngày thi của đợt này, chỉ được tích vào ô Chờ đợt thi sau (kiểm tra hồ sơ trước).');
+      }
       if(ex)mock.exams.find(e=>e.id===ex.id).registered++;
-      const reg={id:old?old.id:'DK-'+String(mock.registrations.length+1).padStart(6,'0'),createdAt:new Date().toISOString(),type:p.type,cccd:mock.studentId,name:s.name,dob:s.dob,className:s.className,license:s.license,phone:p.type==='SH'?p.phone:'',recruitmentTeacher:'GV Tuyển Sinh Mẫu',teacher:String(p.teacher).trim(),message:p.type==='SH'?p.message:'',examId:ex?ex.id:'',examDate:ex?ex.date:'',examLabel:ex?ex.label:'Chờ thi tốt nghiệp sau - muốn check trước',status:waiting?'CHỜ THI TỐT NGHIỆP':'ĐÃ ĐĂNG KÝ',waiting};
+      const reg={id:old?old.id:'DK-'+String(mock.registrations.length+1).padStart(6,'0'),createdAt:new Date().toISOString(),type:'TN',cccd:mock.studentId,name:s.name,dob:s.dob,className:s.className,license:s.license,phone:'',recruitmentTeacher:'GV Tuyển Sinh Mẫu',teacher:String(p.teacher).trim(),message:'',examId:ex?ex.id:'',examDate:ex?ex.date:'',examLabel:ex?ex.label:'Chờ thi tốt nghiệp sau - muốn check trước',status:waiting?'CHỜ THI TỐT NGHIỆP':'ĐÃ ĐĂNG KÝ',waiting};
       if(old)Object.assign(old,reg);else mock.registrations.push(reg);
       return mockView();
     }
@@ -1413,10 +1460,10 @@
     if(action==='saveConfig'){mock.config=JSON.parse(JSON.stringify(p.config));return {config:mock.config,boot:{centerName:mock.config.centerName,notice:mock.config.notice,logoUrl:mock.config.logoUrl||'',requireDob:mock.config.requireDob,maxChanges:0,exams:mockExams()}}}
     if(action==='saveExam'){const e=p.exam;let old=e.id&&mock.exams.find(x=>x.id===e.id);if(old){if(e.capacity<old.registered)throw new Error('Giới hạn không thể nhỏ hơn số người đã đăng ký.');Object.assign(old,e)}else mock.exams.push(Object.assign({},e,{id:'demo-'+Date.now(),registered:0}));return {exam:old||e,exams:mockExams()}}
     if(action==='deleteExam'){mock.exams=mock.exams.filter(e=>e.id!==p.id);return {archived:true,exams:mockExams()}}
-    if(action==='listRegistrations'){const limit=p.export?2000:p.all?5000:50,page=p.all?1:(p.page||1);let rows=mock.registrations.filter(r=>r.type===p.type&&(!p.examId||r.examId===p.examId)&&(!p.query||(r.name+' '+r.cccd+' '+r.teacher+' '+r.recruitmentTeacher).toLowerCase().includes(p.query.toLowerCase()))).map(r=>Object.assign({},r,{cccd:account.role==='teacher'?'********'+r.cccd.slice(-4):r.cccd}));return {total:rows.length,page,pageSize:limit,rows:rows.slice((page-1)*limit,page*limit)}}
+    if(action==='listRegistrations'){const limit=p.export?2000:p.all?5000:50,page=p.all?1:(p.page||1);let rows=mock.registrations.filter(r=>r.type==='TN'&&(!p.examId||r.examId===p.examId)&&(!p.query||(r.name+' '+r.cccd+' '+r.teacher+' '+r.recruitmentTeacher).toLowerCase().includes(p.query.toLowerCase()))).map(r=>Object.assign({},r,{cccd:account.role==='teacher'?'********'+r.cccd.slice(-4):r.cccd}));return {total:rows.length,page,pageSize:limit,rows:rows.slice((page-1)*limit,page*limit)}}
     if(action==='searchStudents')return {matches:['000000000001','000000000002','000000000003'].map(id=>Object.assign({ref:id,cccd:account.role==='admin'?id:undefined},mockStudent(id))).filter(s=>s.name.toLowerCase().includes(String(p.query||'').toLowerCase()))};
-    if(action==='inspectSource')return {sheets:['TONG_HOP'],headers:[{column:'A',label:'CCCD'},{column:'B',label:'Tên Khóa học'},{column:'C',label:'Họ và tên'},{column:'D',label:'Ngày sinh'},{column:'F',label:'GIÁO VIÊN TUYỂN SINH'},{column:'G',label:'RÚT HỒ SƠ'},{column:'J',label:'SỐ QĐ'},{column:'K',label:'NỘI DUNG THI SH'},{column:'L',label:'HẠNG NGUỒN'}]};
-    if(action==='lookupStudent'||action==='updateStudent'){const target=p.cccd||p.studentRef;if(!/^00000000000[123]$/.test(target))throw new Error('Không tìm thấy học viên.');if(action==='updateStudent')Object.assign(mock.fields,p.changes);const s=mockStudent(target);return {student:s,rowVersion:'demo-v1',fields:[{column:'B',label:'Lớp / khóa học',value:s.className},{column:'C',label:'Họ và tên',value:s.name},{column:'L',label:'Hạng đào tạo',value:s.license},...Object.entries(mock.fields).map(([column,value])=>({column,label:column==='G'?'Tình trạng hồ sơ':column==='J'?'Số quyết định tốt nghiệp':'Kết quả sát hạch',value,editable:mock.config.source.editableColumns.includes(column)}))]}}
+    if(action==='inspectSource')return {sheets:['TONG_HOP'],headers:[{column:'A',label:'CCCD'},{column:'B',label:'Tên Khóa học'},{column:'C',label:'Họ và tên'},{column:'D',label:'Ngày sinh'},{column:'F',label:'GIÁO VIÊN TUYỂN SINH'},{column:'G',label:'RÚT HỒ SƠ'},{column:'J',label:'SỐ QĐ'},{column:'L',label:'HẠNG NGUỒN'}]};
+    if(action==='lookupStudent'||action==='updateStudent'){const target=p.cccd||p.studentRef;if(!/^00000000000[123]$/.test(target))throw new Error('Không tìm thấy học viên.');if(action==='updateStudent')Object.assign(mock.fields,p.changes);const s=mockStudent(target);return {student:s,rowVersion:'demo-v1',fields:[{column:'B',label:'Lớp / khóa học',value:s.className},{column:'C',label:'Họ và tên',value:s.name},{column:'L',label:'Hạng đào tạo',value:s.license},...Object.entries(mock.fields).map(([column,value])=>({column,label:column==='G'?'Tình trạng hồ sơ':'Số quyết định tốt nghiệp',value,editable:mock.config.source.editableColumns.includes(column)}))]}}
     if(action==='saveAccount'){const old=mock.accounts.find(a=>a.username===p.username);if(old)Object.assign(old,{role:p.role,enabled:p.enabled});else mock.accounts.push({username:p.username,role:p.role,enabled:p.enabled});return {accounts:mock.accounts.map(a=>Object.assign({},a))}}
     throw new Error('Chức năng chưa có trong dữ liệu minh họa.');
   }
