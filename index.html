@@ -1004,12 +1004,13 @@
   function registrationsPanel(){
     const l=state.list;
     const ex=(state.admin&&state.admin.exams||state.boot.exams||[]).filter(e=>e.type==='TN');
+    const canManage=Boolean(state.auth&&state.auth.role==='admin');
     return '<section class="card"><div class="card-body"><form id="list-filter" class="toolbar">'
-      +'<div class="field"><label for="list-exam">Kỳ thi</label><select id="list-exam"><option value="">Tất cả kỳ thi</option>'+ex.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===l.examId?'selected':'')+'>'+esc(fmtDate(e.date)+' - '+cleanDash(e.label))+'</option>').join('')+'</select></div>'
+      +'<div class="field"><label for="list-exam">Kỳ thi</label><select id="list-exam"><option value="">Tất cả kỳ thi</option><option value="__WAIT__" '+(l.examId==='__WAIT__'?'selected':'')+'>Chờ đợt thi sau</option>'+ex.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===l.examId?'selected':'')+'>'+esc(fmtDate(e.date)+' - '+cleanDash(e.label))+'</option>').join('')+'</select></div>'
       +'<div class="field search-query"><label for="list-query">Tìm học viên (tên, CCCD, khóa, GV)</label><input id="list-query" value="'+esc(l.query)+'" placeholder="Nhập tên không dấu hoặc CCCD" autocomplete="off"></div>'
       +'<button class="btn btn-primary" type="submit">'+icon('search',16)+'Tìm</button>'
       +'<button class="btn" type="button" data-action="export-csv">'+icon('download',16)+'Xuất CSV</button>'
-      +'</form><div id="list-message" class="notice" role="alert"></div><div id="staff-message" class="notice" role="alert"></div><div id="staff-matches">'+(state.staffMatches.length?renderStudentMatches(state.staffMatches):'')+'</div><div id="staff-result">'+(state.staffStudent?staffStudentView(state.staffStudent):'')+'</div></div>'
+      +'</form>'+(canManage?'<p class="small muted" style="margin-top:8px">Dữ liệu đăng ký do web quản lý. Có thể <strong>Sửa</strong> hoặc <strong>Xóa</strong> trực tiếp bên dưới; thay đổi sẽ tự đồng bộ về Google Sheets sau ~1 phút.</p>':'')+'<div id="list-message" class="notice" role="alert"></div><div id="staff-message" class="notice" role="alert"></div><div id="staff-matches">'+(state.staffMatches.length?renderStudentMatches(state.staffMatches):'')+'</div><div id="staff-result">'+(state.staffStudent?staffStudentView(state.staffStudent):'')+'</div></div>'
       +'<div id="registration-table">'+tableSkeleton()+'</div></section>';
   }
   function renderStudentMatches(matches){
@@ -1024,7 +1025,9 @@
   }
   function renderRegistrationRows(result){
     state.list.result=result;
+    state.list.page=result.page||1;
     const rows=result.rows||[];
+    const canManage=Boolean(state.auth&&state.auth.role==='admin');
     const keys=[
       ['name','Họ và tên'],
       ['cccd','Căn cước'],
@@ -1036,9 +1039,9 @@
       ['examLabel','Tên kỳ thi'],
       ['status','Trạng thái']
     ];
-    $('registration-table').innerHTML='<div class="table-scroll"><table><thead><tr>'+keys.map(x=>'<th>'+x[1]+'</th>').join('')+'</tr></thead><tbody>'
-      +rows.map(r=>'<tr>'+keys.map(([k])=>'<td>'+esc(k==='examDate'?(r[k]?fmtDate(r[k]):'Chờ thi'):r[k]==null?'':cleanDash(r[k]))+'</td>').join('')+'</tr>').join('')
-      +(rows.length?'':'<tr><td colspan="'+keys.length+'"><div class="empty">Chưa có đăng ký</div></td></tr>')
+    $('registration-table').innerHTML='<div class="table-scroll"><table><thead><tr>'+keys.map(x=>'<th>'+x[1]+'</th>').join('')+(canManage?'<th>Thao tác</th>':'')+'</tr></thead><tbody>'
+      +rows.map((r,idx)=>'<tr>'+keys.map(([k])=>'<td>'+esc(k==='examDate'?(r[k]?fmtDate(r[k]):'Chờ thi'):r[k]==null?'':cleanDash(r[k]))+'</td>').join('')+(canManage?'<td><div class="table-actions"><button type="button" class="btn btn-sm" data-action="edit-registration" data-index="'+idx+'">Sửa</button><button type="button" class="btn btn-sm btn-danger" data-action="delete-registration" data-index="'+idx+'">Xóa</button></div></td>':'')+'</tr>').join('')
+      +(rows.length?'':'<tr><td colspan="'+(keys.length+(canManage?1:0))+'"><div class="empty">Chưa có đăng ký</div></td></tr>')
       +'</tbody></table></div><div class="pager"><span class="num">'+esc(result.total||0)+' đăng ký - Trang '+esc(result.page||1)+'</span><div><button class="btn btn-sm" data-action="list-prev" '+((result.page||1)<=1?'disabled':'')+'>Trang trước</button> <button class="btn btn-sm" data-action="list-next" '+((result.page||1)*(result.pageSize||50)>=result.total?'disabled':'')+'>Trang sau</button></div></div>';
   }
   let listRequest=0,staffRequest=0,listAbort=null,staffAbort=null,searchTimer=null;
@@ -1155,6 +1158,31 @@
       :[{prefix:'B01K'},{prefix:'BK'},{prefix:'C1K'}];
     const blockUnmatched=!e.courseRules||e.courseRules.blockUnmatched!==false;
     modal(exam?'Sửa kỳ thi tốt nghiệp':'Thêm kỳ thi tốt nghiệp','<form id="exam-form" class="form-grid"><input type="hidden" name="id" value="'+esc(e.id||'')+'"><input type="hidden" name="type" value="TN"><div class="field full"><label for="exam-date">Ngày thi</label><input id="exam-date" name="date" type="date" value="'+esc(e.date||'')+'" required></div><div class="field full"><label for="exam-label">Tên kỳ thi</label><input id="exam-label" name="label" value="'+esc(e.label)+'" required maxlength="120" placeholder="Ví dụ: Thi tốt nghiệp khóa B tháng 12"></div><div class="field full"><label for="exam-location">Địa điểm thi</label><input id="exam-location" name="location" value="'+esc(e.location||'')+'" maxlength="200" placeholder="Sân thi / địa chỉ"></div><div class="field"><label for="exam-capacity">Giới hạn đăng ký</label><input id="exam-capacity" name="capacity" type="number" min="'+Math.max(1,e.registered||0)+'" max="10000" value="'+esc(e.capacity)+'" required></div><div class="field"><label for="exam-cutoff">Hạn đăng ký (tùy chọn)</label><input id="exam-cutoff" name="cutoff" type="datetime-local" value="'+esc(e.cutoff?e.cutoff.slice(0,16):'')+'"><span class="field-help">Theo giờ Việt Nam</span></div><div class="course-rules-box"><div class="course-rules-head"><div><strong class="small">Giới hạn khóa học (tùy chọn)</strong><div class="small muted">Để trống cả 2 số nếu không giới hạn đầu khóa đó.</div></div><button type="button" class="btn btn-sm" data-action="add-rule-row">+ Thêm đầu khóa</button></div><div class="rule-grid-head"><span>Đầu khóa</span><span>Từ khóa ≤ (hết hạn)</span><span>Từ khóa ≥ (chỉ chờ sau)</span><span></span></div><div id="course-rules-rows" style="display:grid;gap:6px">'+existingRules.map(ruleRowHtml).join('')+'</div><label class="check-row"><input type="checkbox" id="exam-block-unmatched" '+(blockUnmatched?'checked':'')+'>Chặn khóa cũ / đầu khóa ngoài bảng trên (hết hạn hồ sơ)</label></div><label class="check-row full"><input type="checkbox" name="open" '+(e.open?'checked':'')+'>Mở nhận đăng ký</label></form>','<button class="btn" data-action="close-modal">Hủy</button><button class="btn btn-primary" data-action="save-exam" data-type="TN">Lưu</button>');
+  }
+  function registrationModal(r){
+    if(!r)return;
+    const exams=(state.admin&&state.admin.exams||state.boot.exams||[]).filter(e=>e.type==='TN');
+    const activeExams=exams.filter(e=>!e.archived);
+    const curExamId=r.examId||'';
+    const hasCur=!curExamId||activeExams.some(e=>e.id===curExamId);
+    const examOptions='<option value="">Chờ đợt thi sau (Chờ thi tốt nghiệp)</option>'
+      +(!hasCur?'<option value="'+esc(curExamId)+'" selected>'+esc((r.examDate?fmtDate(r.examDate)+' - ':'')+cleanDash(r.examLabel||'Kỳ thi cũ'))+' (đã lưu trữ)</option>':'')
+      +activeExams.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===curExamId?'selected':'')+'>'+esc(fmtDate(e.date)+' - '+cleanDash(e.label)+' ('+(e.registered||0)+'/'+e.capacity+')')+(e.available?'':' [Đã đóng]')+'</option>').join('');
+    modal('Sửa thông tin đăng ký',
+      '<form id="reg-edit-form" class="form-grid">'
+      +'<input type="hidden" id="reg-edit-cccd" value="'+esc(r.cccd)+'">'
+      +'<input type="hidden" id="reg-edit-orig-exam" value="'+esc(curExamId)+'">'
+      +'<div class="field full"><div class="small muted">Căn cước: <strong class="mono">'+esc(r.cccd)+'</strong></div></div>'
+      +'<div class="field full"><label for="reg-edit-exam">Đợt thi tốt nghiệp</label><select id="reg-edit-exam">'+examOptions+'</select></div>'
+      +'<div class="field"><label for="reg-edit-teacher">Giáo viên hướng dẫn</label><input id="reg-edit-teacher" value="'+esc(r.teacher||'')+'" required maxlength="120"></div>'
+      +'<div class="field"><label for="reg-edit-rec-teacher">GV tuyển sinh</label><input id="reg-edit-rec-teacher" value="'+esc(r.recruitmentTeacher||'')+'" maxlength="120"></div>'
+      +'<div class="field"><label for="reg-edit-name">Họ và tên</label><input id="reg-edit-name" value="'+esc(r.name||'')+'" required maxlength="150"></div>'
+      +'<div class="field"><label for="reg-edit-dob">Ngày sinh</label><input id="reg-edit-dob" type="date" value="'+esc(inputDate(r.dob||''))+'"></div>'
+      +'<div class="field"><label for="reg-edit-class">Khóa học</label><input id="reg-edit-class" value="'+esc(r.className||'')+'" maxlength="80"></div>'
+      +'<div class="field"><label for="reg-edit-license">Hạng</label><input id="reg-edit-license" value="'+esc(r.license||'')+'" maxlength="40"></div>'
+      +'</form>',
+      '<button class="btn" data-action="close-modal">Hủy</button><button class="btn btn-primary" data-action="save-registration">Lưu thay đổi</button>'
+    );
   }
   function accountModal(account){
     const a=account||{username:'',role:'teacher',enabled:true};
@@ -1298,6 +1326,18 @@
     if(action==='remove-rule-row'){const row=button.closest('.rule-row');if(row)row.remove();return}
     if(action==='new-exam'){examModal();return}
     if(action==='edit-exam'){examModal(state.admin.exams.find(e=>e.id===button.dataset.id));return}
+    if(action==='edit-registration'){const rows=state.list.result&&state.list.result.rows||[];registrationModal(rows[Number(button.dataset.index)]);return}
+    if(action==='delete-registration'){
+      const rows=state.list.result&&state.list.result.rows||[];
+      const r=rows[Number(button.dataset.index)];if(!r)return;
+      const when=r.examDate?(fmtDate(r.examDate)+(r.examLabel?' - '+cleanDash(r.examLabel):'')):'Chờ đợt thi sau';
+      modal('Xóa đăng ký',
+        '<p>Xóa đăng ký của <strong>'+esc(r.name)+'</strong> (<span class="mono">'+esc(r.cccd)+'</span>) khỏi <strong>'+esc(when)+'</strong>?</p>'
+        +'<p class="small muted section-space">Sĩ số kỳ thi sẽ được cập nhật lại ngay và tự đồng bộ xóa khỏi Google Sheets.</p>',
+        '<button class="btn" data-action="close-modal">Giữ lại</button><button class="btn btn-danger" data-action="commit-delete-registration" data-cccd="'+esc(r.cccd)+'" data-orig-exam="'+esc(r.examId||'')+'">Xóa đăng ký</button>'
+      );
+      return;
+    }
     if(action==='new-account'){accountModal();return}
     if(action==='edit-account'){accountModal(state.admin.accounts.find(a=>a.username===button.dataset.user));return}
     if(action==='register'){confirmRegistration();return}
@@ -1332,6 +1372,23 @@
       else if(action==='delete-exam'){const e=state.admin.exams.find(e=>e.id===button.dataset.id);modal('Lưu trữ kỳ thi','<p>Lưu trữ kỳ thi <strong>'+esc(cleanDash(e.label))+'</strong> ngày '+esc(fmtDate(e.date))+'?</p>','<button class="btn" data-action="close-modal">Giữ kỳ thi</button><button class="btn btn-danger" data-action="commit-delete-exam" data-id="'+esc(e.id)+'">Lưu trữ kỳ thi</button>');}
       else if(action==='commit-delete-exam'){const res=await api('deleteExam',tokenPayload({id:button.dataset.id}));closeModal();if(!applyExamsUpdate(res&&res.exams))await refreshAdmin();toast('Đã lưu trữ kỳ thi.');}
       else if(action==='list-prev'||action==='list-next'){state.list.page+=action==='list-next'?1:-1;await loadRegistrations();}
+      else if(action==='save-registration'){
+        const form=$('reg-edit-form');if(!form||!form.reportValidity())return;
+        const examId=$('reg-edit-exam').value;
+        const payload={cccd:$('reg-edit-cccd').value,type:'TN',origExamId:$('reg-edit-orig-exam').value,waiting:!examId,examId,teacher:$('reg-edit-teacher').value.trim(),recruitmentTeacher:$('reg-edit-rec-teacher').value.trim(),name:$('reg-edit-name').value.trim(),dob:inputDate($('reg-edit-dob').value),className:$('reg-edit-class').value.trim(),license:$('reg-edit-license').value.trim()};
+        const res=await api('updateRegistration',tokenPayload(payload));
+        state.listCache=Object.create(null);closeModal();
+        if(res&&res.admin){state.admin=res.admin;if(state.boot&&res.admin.exams)state.boot.exams=res.admin.exams.filter(e=>!e.archived);renderAdmin();}
+        else await refreshAdmin();
+        toast('Đã cập nhật đăng ký.');
+      }
+      else if(action==='commit-delete-registration'){
+        const res=await api('deleteRegistration',tokenPayload({cccd:button.dataset.cccd,type:'TN',origExamId:button.dataset.origExam||''}));
+        state.listCache=Object.create(null);closeModal();
+        if(res&&res.admin){state.admin=res.admin;if(state.boot&&res.admin.exams)state.boot.exams=res.admin.exams.filter(e=>!e.archived);renderAdmin();}
+        else await refreshAdmin();
+        toast('Đã xóa đăng ký.');
+      }
       else if(action==='save-account'){if(!$('account-form').reportValidity())return;const res=await api('saveAccount',tokenPayload({username:$('account-user').value.trim(),role:$('account-role').value,password:$('account-password').value,enabled:$('account-enabled').checked}));closeModal();if(res&&res.accounts){state.admin.accounts=res.accounts;renderAdmin();}else await refreshAdmin();toast('Đã lưu tài khoản.');}
       else if(action==='save-student-field'){const changes={},column=button.dataset.column,value=$('student-field-value').value;changes[column]=state.admin&&column===state.admin.config.source.columns.dob?inputDate(value):value;const keyPayload=state.staffCccd?{cccd:state.staffCccd}:{studentRef:state.staffStudentRef||state.staffStudent.studentRef};state.staffStudent=await api('updateStudent',tokenPayload(Object.assign(keyPayload,{rowVersion:state.staffStudent.rowVersion,changes})));closeModal();$('staff-result').innerHTML=staffStudentView(state.staffStudent);toast('Đã lưu thay đổi (sẽ tự đẩy về TONG_HOP).');}
       else if(action==='inspect-source'){await inspectSource();}
@@ -1459,7 +1516,27 @@
     if(action==='saveConfig'){mock.config=JSON.parse(JSON.stringify(p.config));return {config:mock.config,boot:{centerName:mock.config.centerName,notice:mock.config.notice,logoUrl:mock.config.logoUrl||'',requireDob:mock.config.requireDob,maxChanges:0,exams:mockExams()}}}
     if(action==='saveExam'){const e=p.exam;let old=e.id&&mock.exams.find(x=>x.id===e.id);if(old){if(e.capacity<old.registered)throw new Error('Giới hạn không thể nhỏ hơn số người đã đăng ký.');Object.assign(old,e)}else mock.exams.push(Object.assign({},e,{id:'demo-'+Date.now(),registered:0}));return {exam:old||e,exams:mockExams()}}
     if(action==='deleteExam'){mock.exams=mock.exams.filter(e=>e.id!==p.id);return {archived:true,exams:mockExams()}}
-    if(action==='listRegistrations'){const limit=p.export?2000:p.all?5000:50,page=p.all?1:(p.page||1);let rows=mock.registrations.filter(r=>r.type==='TN'&&(!p.examId||r.examId===p.examId)&&(!p.query||(r.name+' '+r.cccd+' '+r.teacher+' '+r.recruitmentTeacher).toLowerCase().includes(p.query.toLowerCase()))).map(r=>Object.assign({},r,{cccd:account.role==='teacher'?'********'+r.cccd.slice(-4):r.cccd}));return {total:rows.length,page,pageSize:limit,rows:rows.slice((page-1)*limit,page*limit)}}
+    if(action==='listRegistrations'){const limit=p.export?2000:p.all?5000:50,page=p.all?1:(p.page||1);let rows=mock.registrations.filter(r=>r.type==='TN'&&(p.examId==='__WAIT__'?r.waiting&&!r.examId:(!p.examId||r.examId===p.examId))&&(!p.query||(r.name+' '+r.cccd+' '+r.teacher+' '+r.recruitmentTeacher).toLowerCase().includes(p.query.toLowerCase()))).map(r=>Object.assign({},r,{cccd:account.role==='teacher'?'********'+r.cccd.slice(-4):r.cccd}));return {total:rows.length,page,pageSize:limit,rows:rows.slice((page-1)*limit,page*limit)}}
+    if(action==='updateRegistration'){
+      const cur=mock.registrations.find(r=>r.cccd===p.cccd&&r.type==='TN'&&String(r.examId||'')===String(p.origExamId||''));
+      if(!cur)throw new Error('Không tìm thấy đăng ký cần sửa.');
+      const waiting=p.waiting===true,targetId=waiting?'':String(p.examId||'');
+      if(!waiting&&!targetId)throw new Error('Vui lòng chọn kỳ thi hoặc chọn Chờ đợt thi sau.');
+      if(targetId!==String(cur.examId||'')&&mock.registrations.some(r=>r!==cur&&r.cccd===p.cccd&&r.type==='TN'&&String(r.examId||'')===targetId))throw new Error('Học viên đã có đăng ký trong đợt thi này.');
+      const ex=!waiting?mock.exams.find(e=>e.id===targetId&&e.type==='TN'):null;
+      if(!waiting&&targetId!==String(cur.examId||'')&&(!ex||ex.registered>=ex.capacity))throw new Error('Đợt thi đích không tồn tại hoặc đã đủ chỗ.');
+      if(cur.examId&&cur.examId!==targetId){const oldEx=mock.exams.find(e=>e.id===cur.examId);if(oldEx&&oldEx.registered>0)oldEx.registered--;}
+      if(ex&&ex.id!==cur.examId)ex.registered++;
+      Object.assign(cur,{name:p.name||cur.name,dob:p.dob||'',className:p.className||'',license:p.license||'',recruitmentTeacher:p.recruitmentTeacher||'',teacher:p.teacher||cur.teacher,examId:targetId,examDate:ex?ex.date:'',examLabel:ex?ex.label:'Chờ thi tốt nghiệp sau - muốn check trước',status:waiting?'CHỜ THI TỐT NGHIỆP':'ĐÃ ĐĂNG KÝ',waiting});
+      return {updated:true,admin:{config:JSON.parse(JSON.stringify(mock.config)),exams:mockExams(),accounts:mock.accounts.map(a=>Object.assign({},a)),stats:{total:mock.registrations.length}}};
+    }
+    if(action==='deleteRegistration'){
+      const idx=mock.registrations.findIndex(r=>r.cccd===p.cccd&&r.type==='TN'&&String(r.examId||'')===String(p.origExamId||''));
+      if(idx<0)throw new Error('Không tìm thấy đăng ký cần xóa.');
+      const cur=mock.registrations.splice(idx,1)[0];
+      if(cur.examId){const oldEx=mock.exams.find(e=>e.id===cur.examId);if(oldEx&&oldEx.registered>0)oldEx.registered--;}
+      return {deleted:true,admin:{config:JSON.parse(JSON.stringify(mock.config)),exams:mockExams(),accounts:mock.accounts.map(a=>Object.assign({},a)),stats:{total:mock.registrations.length}}};
+    }
     if(action==='searchStudents')return {matches:['000000000001','000000000002','000000000003'].map(id=>Object.assign({ref:id,cccd:account.role==='admin'?id:undefined},mockStudent(id))).filter(s=>s.name.toLowerCase().includes(String(p.query||'').toLowerCase()))};
     if(action==='inspectSource')return {sheets:['TONG_HOP'],headers:[{column:'A',label:'CCCD'},{column:'B',label:'Tên Khóa học'},{column:'C',label:'Họ và tên'},{column:'D',label:'Ngày sinh'},{column:'F',label:'GIÁO VIÊN TUYỂN SINH'},{column:'G',label:'RÚT HỒ SƠ'},{column:'J',label:'SỐ QĐ'},{column:'L',label:'HẠNG NGUỒN'}]};
     if(action==='lookupStudent'||action==='updateStudent'){const target=p.cccd||p.studentRef;if(!/^00000000000[123]$/.test(target))throw new Error('Không tìm thấy học viên.');if(action==='updateStudent')Object.assign(mock.fields,p.changes);const s=mockStudent(target);return {student:s,rowVersion:'demo-v1',fields:[{column:'B',label:'Lớp / khóa học',value:s.className},{column:'C',label:'Họ và tên',value:s.name},{column:'L',label:'Hạng đào tạo',value:s.license},...Object.entries(mock.fields).map(([column,value])=>({column,label:column==='G'?'Tình trạng hồ sơ':'Số quyết định tốt nghiệp',value,editable:mock.config.source.editableColumns.includes(column)}))]}}
